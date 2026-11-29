@@ -35,3 +35,5 @@ n flat 2063 minus frames without rep5 in a control arm (report n), 13 flights, K
 ## Today (laptop, 0 GPU-h)
 
 Synthetic self-test (uniform keypoints on a plane: random-spread must have a larger mean nearest-neighbour distance than random at the same K, and both return K distinct picks) and one MICRO run to prove execution. MICRO numbers are not evidence and are not quoted outside results/sub3/n15_controls_smoke.md. The FRESH-1 run needs Euler (VPN) and an owner lift of the FREEZE; no queue item is written today.
+
+Addendum 2026-11-29 (same day, no rule changed): the laptop MICRO flight folder is gone, so the execution proof ran at picker level on the cached MICRO candidates (results/sub3/n15_controls_smoke.md); the end-to-end run of the two controls happens first on Euler.
