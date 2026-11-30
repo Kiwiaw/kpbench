@@ -26,3 +26,12 @@ Gist: uniform pickers might help on flat frames simply because they keep more Pn
 
 ## Verdict
 **(c) NOT EVALUABLE.** Needs one new optional dump field (inlier indices per query, from pose(..., full=True)) and a rerun with it; both are post-freeze work. Pick spread from the T33 dump is a different quantity and is NOT a substitute for this test.
+
+## Addendum 2026-11-30 (engineer, T59; written before any picks or inliers of these runs exist)
+
+The 27 Nov item spec and this prereg disagreed (4 arms x 31 board flights = 124 arm-flights vs 3 arms x 13 FRESH-1 flights = 39). Settled to the item spec, because it is the dump that will exist and it is a third of the size:
+- Flights: FRESH-1, the 13 flights with flat frames (2075 flat; results/gates/FRESH_set.json). Unit of independence = flight (13), flight-cluster bootstrap over these 13.
+- Arms: dpp0.5, cube0.5, dpp2d120a1 (K100, lg, ap3p, map same), dumped with `--save-picks --save-inliers`, tag t59-fresh1. grid and sd are dropped (no FRESH-1 runs with picks).
+- Tag stays [P]: FRESH-1 fail rows were read by gates; inlier spread was never read on any set.
+- Unchanged: fail rule, flat label, the 4 n_inl bins, spread = inlier hull area / image area, median split per bin, statistic d, 10000 draws seed 0, PASS (CI lower bound > 0 AND d > 0 in >= 3 of 4 bins), KILL, one read.
+- Format proof today on the hospital/P041 smoke dump (placeholder poses, no value): tools/picks_smoke.py --arms dpp0.5,cube0.5,dpp2d120a1 --sep -> 530/530 queries per arm, pickarms 153/153 flat, sepscore --check format OK (3 arms, 0 missing); the 6th (inlier) field was validated 27 Nov (530/530, results/sub3/t59_inlier_smoke_2026-11-27.md).
