@@ -46,6 +46,11 @@ WARN = correct but fragile or misleading. Checks:
                    used): flat / very flat / all fail counts, paired flat and very flat diff, flights better/worse, exact two-sided
                    sign-flip p over per-flight count differences = FAIL if off; flight-cluster bootstrap CI (10000 x seed 0) off by > 0.15 pt
                    = WARN only (Monte Carlo resampler differs from the analyst's; first run 2000 x gave one end 0.19 off) = results/main/j2b_dpp_vs_grid.md in the agent repo (SUB2 ticket T37, 13 Nov)
+  C42 lofo         second method for F3 (tools/f3_lofo.py, results/audit/2026-11-29_f3_lofo.md): leave-one-flight-out Holm over the
+                   C41 family via run_rows + stats.fail_flags + vectorised sign enumeration; each Holm value = the F3 table to 3
+                   decimals, and no removal may lift vs grid to >= 0.05 (SUB2 ticket T66, 30 Nov)
+  C43 p006         FRESH-1 flat K100 dpp0.5 vs cube0.5 recount: 62 / 95 of 2075, hospital_easy/P006 14 / 32 of 237, without it
+                   48 / 63 of 1838, p2 0.1016; flat n per flight = FRESH_set.json, dpp0.5 count repeated on a second FRESH run (T66)
 """
 import os, re, json, gzip, glob, subprocess, tempfile, datetime
 import numpy as np
@@ -438,6 +443,93 @@ def c41_holm(lab):
            txt + ('; MISMATCH ' + ', '.join(bad) if bad else '') + ('; a Holm-adjusted p >= 0.05 may not be worded as significant at flight level' if (adj >= 0.05).any() else ''))
 
 
+def signflip_vec(d):
+    """exact two-sided sign-flip p by enumerating all 2^n sign patterns at once (numpy); same as signflip_p, other code"""
+    d = np.array([x for x in d if x != 0], float); n = len(d)
+    if n == 0:
+        return 1.0
+    sg = 1 - 2 * ((np.arange(2 ** n)[:, None] >> np.arange(n)) & 1)
+    return float((np.abs(sg @ d) >= abs(d.sum()) - 1e-9).mean())
+
+
+def md_rows(fn, head):
+    """table rows (list of cells) under the markdown heading `head` in fn"""
+    out, on = [], False
+    for l in open(fn, encoding='utf-8'):
+        if l.startswith('#'):
+            on = l.strip() == head
+        elif on and l.startswith('| ') and not l.startswith('| flight') and not l.startswith('|---'):
+            out.append([c.strip() for c in l.strip().strip('|').split('|')])
+    return out
+
+
+F3 = os.path.join(REPO, 'results', 'audit', '2026-11-29_f3_lofo.md')
+
+
+def c42_lofo(lab):
+    """second method for F3 (tools/f3_lofo.py): leave-one-flight-out Holm over the HOLM family, via run_rows + fail_flags +
+    signflip_vec; every Holm value must equal the committed F3 table to 3 decimals; FAIL also if any removal makes vs grid >= 0.05"""
+    rows = {p: run_rows('raco_%s_K100_same_lg' % p) for p in ('dpp0.5', 'cube0.5', 'grid', 'sd')}
+    r0 = rows['dpp0.5']; PF = np.array([lab[r[0]][str(r[1])].get('plane_frac') or -1 for r in r0]); FL = np.array([r[0] for r in r0])
+    for p, r in rows.items():
+        assert [(x[0], x[1]) for x in r] == [(x[0], x[1]) for x in r0], p
+    F = {p: fail_flags(r).astype(int) for p, r in rows.items()}; msk = dict(flat=PF >= 0.85, vflat=PF >= 0.95)
+    fl = sorted(f for f in set(FL) if msk['flat'][FL == f].any())
+    names = {('flat', 'grid'): 'LOFO: flat vs grid', ('flat', 'sd'): 'LOFO: flat vs sd', ('flat', 'cube0.5'): 'LOFO: flat vs cube0.5', ('vflat', 'cube0.5'): 'LOFO: very flat vs cube0.5'}
+    ref = {k: {r[0]: float(r[-1]) for r in md_rows(F3, '## ' + v)} for k, v in names.items()}
+    bad, n_cmp, rng_ = [], 0, {}
+    for out in fl:
+        keep = FL != out
+        ps = np.array([signflip_vec([int((F['dpp0.5'] - F[c])[msk[b] & keep & (FL == f)].sum()) for f in fl if f != out]) for b, c in HOLM])
+        for (b, c), a in zip(HOLM, holm(ps)):
+            rng_.setdefault((b, c), []).append(a); q = ref[(b, c)].get(slug(out))
+            if q is None:
+                continue
+            n_cmp += 1
+            if abs(round(a, 3) - round(q, 3)) > 1e-9 and abs(a - q) > 0.0005:
+                bad.append('%s %s without %s %.5f vs %.5f' % (b, c, slug(out), a, q))
+    kill = max(rng_[('flat', 'grid')]) >= 0.05
+    txt = '%d flights with flat frames of %d (others have 0 flat frames); %d Holm values compared; ' % (len(fl), len(set(FL)), n_cmp) + \
+          '; '.join('%s vs %s Holm %.3f-%.3f' % (b, c, min(v), max(v)) for (b, c), v in rng_.items())
+    report('C42', 'FAIL' if bad or kill or n_cmp == 0 else 'PASS', 'F3 leave-one-flight-out Holm, second method (31 runs)',
+           txt + ('; MISMATCH ' + ', '.join(bad[:6]) if bad else '') + ('; KILL vs grid reaches 0.05' if kill else ''))
+
+
+FRESH_P006 = dict(full=(2075, 62, 95), P006=(237, 14, 32), without=(1838, 48, 63), p2_without=0.1016)
+
+
+def c43_p006():
+    """P006 recount on FRESH-1 flat K100, dpp0.5 vs cube0.5: flights from FRESH_set.json, flat n per flight checked against its
+    per_flight table, fails via stats.fail_flags, p2 via signflip_vec; the dpp0.5 count is repeated on a second dpp0.5 FRESH run"""
+    fs = json.load(open(os.path.join(REPO, 'results', 'gates', 'FRESH_set.json')))
+    runs = dict(dpp='raco_dpp0.5_K100_same_lg_g-dppr0.317a1.6b2.01t0.9-fresh', dpp_b='raco_dpp0.5_K100_same_lg_g-dpp0.317a1.6-fresh',
+                cube='raco_cube0.5_K100_same_lg_g-cube0.5-fresh')
+    per, bad = {}, []
+    for f in fs['fresh']:
+        s = f.replace('/', '_'); lab = json.load(open(os.path.join(REPO, 'results', 'labels', s + '.json'))); c = {}
+        for k, rid in runs.items():
+            rows = [[f] + r[1:] for r in json.load(gzip.open(os.path.join(REPO, 'results', 'runs', rid, s + '.json.gz'), 'rt'))['rows']]
+            m = np.array([(lab[str(r[1])].get('plane_frac') or -1) >= 0.85 for r in rows]); c[k] = int(fail_flags(rows)[m].sum()); c['n'] = int(m.sum())
+        if c['n'] != fs['per_flight'][f]['flat']:
+            bad.append('n %s %d vs %d' % (f, c['n'], fs['per_flight'][f]['flat']))
+        if c['dpp'] != c['dpp_b']:
+            bad.append('dpp0.5 runs differ on %s (%d vs %d)' % (f, c['dpp'], c['dpp_b']))
+        per[f] = c
+    tot = lambda fl: tuple(sum(per[f][k] for f in fl) for k in ('n', 'dpp', 'cube'))
+    allf = list(per); p6 = 'hospital_easy/P006'; wo = [f for f in allf if f != p6]
+    got = dict(full=tot(allf), P006=tot([p6]), without=tot(wo))
+    p2 = signflip_vec([per[f]['dpp'] - per[f]['cube'] for f in wo])
+    bad += ['%s %s vs %s' % (k, got[k], v) for k, v in FRESH_P006.items() if k != 'p2_without' and got[k] != v]
+    if abs(p2 - FRESH_P006['p2_without']) > 0.0005:
+        bad.append('p2 without P006 %.4f vs %.4f' % (p2, FRESH_P006['p2_without']))
+    gap = got['full'][1] - got['full'][2]; g6 = got['P006'][1] - got['P006'][2]
+    report('C43', 'FAIL' if bad else 'PASS', 'FRESH-1 P006 recount, dpp0.5 vs cube0.5 K100 flat',
+           'full %d vs %d of %d; P006 %d vs %d of %d (%+d of %+d = %.0f %%); without P006 %d vs %d of %d, %+.2f pt, p2 %.4f; flights %d with flat %d'
+           % (got['full'][1], got['full'][2], got['full'][0], got['P006'][1], got['P006'][2], got['P006'][0], g6, gap, 100 * g6 / gap,
+              got['without'][1], got['without'][2], got['without'][0], 100 * (got['without'][1] - got['without'][2]) / got['without'][0], p2,
+              len(allf), sum(per[f]['n'] > 0 for f in allf)) + ('; MISMATCH ' + ', '.join(bad) if bad else ''))
+
+
 PROV = 'PROVISIONAL-936'
 BASELINE_ARMS = ('dpp2d', 'ssc')
 
@@ -691,7 +783,7 @@ def main(argv=None):
     lab = labels(); R = {rid: run_rows(rid) for rid in RUNS31}
     C = dict(C1=lambda: c1_counts(lab, R), C2=lambda: c2_k(R), C3=lambda: c3_keyframes(lab), C6=lambda: c6_fail_rule(R),
              C7=lambda: c7_page(R), C8=lambda: c8_bootstrap(R, lab), C9=lambda: c9_paired_test(R, lab),
-             C10=lambda: c10_block_length(R, lab), C11=lambda: c11_headline(R, lab), C14=c14_texts, C15=lambda: c15_incumbent(lab), C23=c23_fresh, C24=c24_provisional, C25=c25_gates, C36=c36_nms_identity, C37=c37_rep5, C38=c38_fresh_gates, C39=c39_fresh_labels, C40=lambda: c40_j2b(lab), C41=lambda: c41_holm(lab),
+             C10=lambda: c10_block_length(R, lab), C11=lambda: c11_headline(R, lab), C14=c14_texts, C15=lambda: c15_incumbent(lab), C23=c23_fresh, C24=c24_provisional, C25=c25_gates, C36=c36_nms_identity, C37=c37_rep5, C38=c38_fresh_gates, C39=c39_fresh_labels, C40=lambda: c40_j2b(lab), C41=lambda: c41_holm(lab), C42=lambda: c42_lofo(lab), C43=c43_p006,
              C4=c4_reproduce, C5=c5_ground_truth, C12=lambda: c12_planarity(lab), C13=c13_canaries)
     only = [c.strip() for c in a.only.split(',') if c.strip()]
     for cid in only or [c for c in C if not (a.quick and c in ('C4', 'C5', 'C12', 'C13'))]:
