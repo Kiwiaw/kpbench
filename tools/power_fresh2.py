@@ -47,12 +47,21 @@ def power(F, target, reps, rng, two_stage=False, shrink=0.0):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--reps', type=int, default=20000); ap.add_argument('--seed', type=int, default=0)
-    ap.add_argument('--targets', default='2075,2774,4150,4849,6000,8000,12000,16000,24000'); a = ap.parse_args()
-    src = {}
+    ap.add_argument('--targets', default='2075,2774,4150,4849,6000,8000,12000,16000,24000')
+    ap.add_argument('--drop', default='', help='flight to leave out, adds sources <name>-no<id> (e.g. hospital_easy_P006, T67)')
+    ap.add_argument('--only', default='', help='comma list of sources to simulate (default all)'); a = ap.parse_args()
+    src, keys = {}, {}
     for name, (ra, rb, _) in SETS.items():
-        C = flight_counts(ra, rb, pairs=True)
+        C = flight_counts(ra, rb, pairs=True); keys[name] = list(C)
         src[name] = np.array([(n, oa, fb - fa + oa) for n, fa, fb, oa in C.values()], dtype=np.int64)
-    src['pooled'] = np.vstack([src['fresh1'], src['board']])
+    src['pooled'] = np.vstack([src['fresh1'], src['board']]); keys['pooled'] = keys['fresh1'] + keys['board']
+    if a.drop:
+        for name in list(src):
+            m = np.array([str(k) != a.drop for k in keys[name]])
+            if not m.all():
+                src['%s-no%s' % (name, a.drop.split('_')[-1])] = src[name][m]
+    if a.only:
+        src = {k: v for k, v in src.items() if k in a.only.split(',')}
     T = [int(t) for t in a.targets.split(',')]
     for name, F in src.items():
         d = F[:, 1] - F[:, 2]
