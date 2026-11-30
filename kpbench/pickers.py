@@ -529,8 +529,31 @@ def pick_distinct(t, cubes, M):
     return f
 
 
+def pick_n15_random(u, v, s, z, K):
+    """N15 control (score-blind): K candidates with depth uniformly at random, seeded per frame (results/sub3/n15_layout_control_prereg.md)"""
+    ok = np.flatnonzero(z < DEPTH_MAX)
+    if not len(ok):
+        return np.arange(min(K, len(u)))
+    return np.random.default_rng(frame_seed(u, v)).permutation(ok)[:K]
+
+
+def pick_n15_rspread(size=0.5):
+    """N15 control (score-blind): size-m cubes in random order, round robin, random member per cube.
+    Toy: 4 cubes with 3 points each, K = 4 -> one random point from each cube."""
+    def f(u, v, s, z, K):
+        ok = np.flatnonzero(z < DEPTH_MAX)
+        if not len(ok):
+            return np.arange(min(K, len(u)))
+        rng = np.random.default_rng(frame_seed(u, v)); g = {}
+        for j, key in zip(ok, map(tuple, np.floor(to3d(u[ok], v[ok], z[ok]) / size).astype(int))):
+            g.setdefault(key, []).append(int(j))
+        groups = [[int(i) for i in rng.permutation(g[k])] for k in sorted(g)]   # draw order fixed: members, then cube order
+        return round_robin([groups[i] for i in rng.permutation(len(groups))], K, keep_order=True)
+    return f
+
+
 PICKERS = {'score': pick_score, 'sd': pick_sd, 'grid': pick_grid, 'grid10x8': pick_grid10x8,
-           'fps': pick_fps(True), 'fps0': pick_fps(False)}
+           'fps': pick_fps(True), 'fps0': pick_fps(False), 'n15_random': pick_n15_random}
 
 
 def pick_poisson_disk(r0, theta):
@@ -861,6 +884,9 @@ def parse(name):
     if re.fullmatch(r'evo_[A-Za-z0-9_]+', name):                       # code-search result: kpbench/evolved/<name>.py
         import importlib
         return importlib.import_module('kpbench.evolved.' + name).pick
+    m = re.fullmatch(r'n15_rspread([0-9.]+)?', name)
+    if m:
+        return pick_n15_rspread(float(m.group(1) or 0.5))
     m = re.fullmatch(r'gridz(r?)([0-9.]+)m([0-9.]+)', name)
     if m:
         return pick_gridz(float(m.group(2)), float(m.group(3)), m.group(1) == 'r')

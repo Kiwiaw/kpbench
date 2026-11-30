@@ -37,6 +37,35 @@ def n15_rspread(u, v, s, z, K):
     return pickers.round_robin(groups, K, keep_order=True)
 
 
+def kappa(rep, rep0):
+    """chance-corrected repeatability (prereg item 3): (rep - rep0) / (1 - rep0), rep0 = rep5 of n15_rspread on the same frames.
+    Toy: rep 0.40, rep0 0.25 -> 0.15 / 0.75 = 0.20; rep = rep0 -> 0; rep 1 -> 1."""
+    rep, rep0 = np.asarray(rep, float), np.asarray(rep0, float)
+    return (rep - rep0) / (1 - rep0)
+
+
+def kappa_selftest():
+    """planted values: per-flight rep5 built from a chosen kappa must give it back; edge cases 0 and 1"""
+    rng = np.random.default_rng(1); r0 = rng.uniform(0.1, 0.5, 13); k = rng.uniform(-0.1, 0.3, 13); rep = r0 + k * (1 - r0)
+    return bool(np.allclose(kappa(rep, r0), k) and np.allclose(kappa(r0, r0), 0) and np.allclose(kappa(np.ones(13), r0), 1)
+                and abs(float(kappa(0.40, 0.25)) - 0.20) < 1e-12)
+
+
+def parse_check(cache, Ks=(100, 400)):
+    """pickers.parse('n15_random' / 'n15_rspread') must give the same picks as the functions above on every MICRO cached frame"""
+    import json
+    micro = json.load(open(os.path.join(ROOT, 'splits.json')))['micro']; P = (('n15_random', n15_random), ('n15_rspread', n15_rspread))
+    frames, diff = 0, {(n, K): 0 for n, _ in P for K in Ks}
+    for fid, fr in micro.items():
+        c = np.load(os.path.join(cache, '%s_raco.npz' % fid.replace('/', '_')))
+        for f in fr:
+            n = int(c['n'][f]); u, v, s, z = (c[k][f, :n].astype(float) for k in 'uvsz'); frames += 1
+            for name, fn in P:
+                for K in Ks:
+                    diff[(name, K)] += not np.array_equal(np.asarray(pickers.parse(name)(u, v, s, z, K)), np.asarray(fn(u, v, s, z, K)))
+    return frames, diff
+
+
 def mean_nn(u, v):
     d = (u[:, None] - u[None]) ** 2 + (v[:, None] - v[None]) ** 2; d[np.diag_indices(len(u))] = np.inf
     return float(np.sqrt(d.min(1)).mean())
@@ -62,7 +91,14 @@ def selftest(n_frames=50, n=2000):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--selftest', action='store_true'); ap.add_argument('--micro', action='store_true')
-    ap.add_argument('--out', default=os.path.join(ROOT, 'results', 'sub3', 'n15_controls_smoke.md')); a = ap.parse_args()
+    ap.add_argument('--out', default=os.path.join(ROOT, 'results', 'sub3', 'n15_controls_smoke.md'))
+    ap.add_argument('--parsecheck', action='store_true', help='parse path = this tool on MICRO cache + kappa self-test (T64, 30 Nov)')
+    ap.add_argument('--cache', default=os.path.join(ROOT, 'cache')); a = ap.parse_args()
+    if a.parsecheck:
+        frames, diff = parse_check(a.cache); kok = kappa_selftest(); ok = kok and not any(diff.values())
+        print('kappa self-test %s; parse vs tool on %d MICRO frames: %s -> %s' % ('PASS' if kok else 'FAIL', frames,
+              ', '.join('%s K%d %d differ' % (n, K, d) for (n, K), d in diff.items()), 'PASS' if ok else 'FAIL'))
+        sys.exit(0 if ok else 1)
     ok, T = selftest()
     L = ['# N15 control pickers: self-test and MICRO execution proof (SUB3, 2026-11-29)', '',
          'Script: tools/n15_layout_controls.py. Prereg: results/sub3/n15_layout_control_prereg.md. MICRO numbers below are NOT evidence (execution proof only).', '',
