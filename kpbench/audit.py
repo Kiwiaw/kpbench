@@ -51,6 +51,10 @@ WARN = correct but fragile or misleading. Checks:
                    decimals, and no removal may lift vs grid to >= 0.05 (SUB2 ticket T66, 30 Nov)
   C43 p006         FRESH-1 flat K100 dpp0.5 vs cube0.5 recount: 62 / 95 of 2075, hospital_easy/P006 14 / 32 of 237, without it
                    48 / 63 of 1838, p2 0.1016; flat n per flight = FRESH_set.json, dpp0.5 count repeated on a second FRESH run (T66)
+  C44 fresh2 pow  second method for the FRESH-2 power without hospital_easy/P006 (tools/power_fresh2.py --drop, results/main/
+                   fresh2_power_p006.md): per-flight discordant counts via FRESH_set.json + fail_flags, exact trinomial law of each
+                   flight's d, subset-sum sign-flip p; 2774 flat two-stage power at the full and half gap within 1.0 pt of both
+                   seeds, gap x 0 <= 5 %; planted note value and planted data (P006 kept) must FAIL (SUB2 ticket T68, 1 Dec)
 """
 import os, re, json, gzip, glob, subprocess, tempfile, datetime
 import numpy as np
@@ -530,6 +534,121 @@ def c43_p006():
               len(allf), sum(per[f]['n'] > 0 for f in allf)) + ('; MISMATCH ' + ', '.join(bad) if bad else ''))
 
 
+FRESH2_NOTE = os.path.join(REPO, 'results', 'main', 'fresh2_power_p006.md')
+
+
+def fresh1_discordant(drop='hospital_easy/P006'):
+    """{flight: (n flat, only-dpp0.5 fails, only-cube0.5 fails)} on FRESH-1 K100, paired by query id; flights from FRESH_set.json,
+    fail rule stats.fail_flags (not j7_lofo_check.flight_counts, which tools/power_fresh2.py uses); flights with 0 flat frames left out"""
+    fs = json.load(open(os.path.join(REPO, 'results', 'gates', 'FRESH_set.json')))
+    runs = ('raco_dpp0.5_K100_same_lg_g-dppr0.317a1.6b2.01t0.9-fresh', 'raco_cube0.5_K100_same_lg_g-cube0.5-fresh')
+    out = {}
+    for f in fs['fresh']:
+        if f == drop:
+            continue
+        s = f.replace('/', '_'); lab = json.load(open(os.path.join(REPO, 'results', 'labels', s + '.json'))); fl = []
+        for rid in runs:
+            rows = [[f] + r[1:] for r in json.load(gzip.open(os.path.join(REPO, 'results', 'runs', rid, s + '.json.gz'), 'rt'))['rows']]
+            fl.append({int(r[1]): bool(x) for r, x in zip(rows, fail_flags(rows))})
+        assert fl[0].keys() == fl[1].keys(), f
+        q = [k for k in fl[0] if (lab[str(k)].get('plane_frac') or -1) >= 0.85]
+        if q:
+            out[f] = (len(q), sum(fl[0][k] and not fl[1][k] for k in q), sum(fl[1][k] and not fl[0][k] for k in q))
+    return out
+
+
+def d_law(n, oa, ob, gap=1.0):
+    """exact law of d = a - b when (a, b, rest) ~ multinomial(n; oa/n, pb, .), pb = pa + gap (ob/n - pa): trinomial pmf from
+    log-factorials summed along diagonals a - b (power_fresh2 samples two nested binomials instead) -> (values, cdf)"""
+    from scipy.special import gammaln, xlogy
+    pa = oa / n; pb = pa + gap * (ob / n - pa); a = np.arange(n + 1)[:, None]; b = np.arange(n + 1)[None, :]; c = n - a - b
+    ok = c >= 0; cc = np.where(ok, c, 0)
+    lp = gammaln(n + 1) - gammaln(a + 1) - gammaln(b + 1) - gammaln(cc + 1) + xlogy(a, pa) + xlogy(b, pb) + xlogy(cc, 1 - pa - pb)
+    P = np.where(ok, np.exp(lp), 0.0); vals = np.arange(-n, n + 1)
+    pm = np.array([np.trace(P, offset=-v) for v in vals])            # trace offset -v: entries with a - b = v
+    assert abs(pm.sum() - 1) < 1e-9, (n, oa, ob, pm.sum())
+    keep = pm > 1e-15; return vals[keep], np.cumsum(pm[keep]) / pm[keep].sum()
+
+
+def p_low_subset(d, _memo={}):
+    """one-sided sign-flip p = P(sum s_i |d_i| <= sum d): with P = sum of |d_i| that get +, the sum is 2P - S, so count subsets of
+    |d| with subset sum <= (obs + S) / 2 among 2^m (subset-sum count table; memo on the sorted |d| and obs)"""
+    x = tuple(sorted(abs(int(v)) for v in d if v)); obs = int(sum(int(v) for v in d))
+    if not x:
+        return 1.0
+    key = (x, obs)
+    if key not in _memo:
+        S = sum(x); c = np.zeros(S + 1, dtype=np.float64); c[0] = 1.0
+        for v in x:
+            c[v:] = c[v:] + c[:S + 1 - v].copy()
+        _memo[key] = float(c[:(obs + S) // 2 + 1].sum() / 2.0 ** len(x))
+    return _memo[key]
+
+
+def power_m2(F, target, reps, seed, gap):
+    """second method for tools/power_fresh2.py two-stage power: each set draws whole flights uniformly until the flat count reaches
+    target (all reps at once, cut by a running-sum mask), each drawn flight's d from its exact law (inverse cdf on a uniform),
+    reject if p_low_subset < 0.05 -> power in %"""
+    rng = np.random.default_rng(seed); L = [d_law(*f, gap=gap) for f in F]; n = np.array([f[0] for f in F])
+    m = int(3 * target / n.mean()) + 8
+    idx = rng.integers(0, len(F), (reps, m)); cs = np.cumsum(n[idx], 1)
+    assert (cs[:, -1] >= target).all()
+    use = np.concatenate([np.ones((reps, 1), bool), cs[:, :-1] < target], 1)    # flights up to and including the one that reaches target
+    u = rng.random((reps, m)); D = np.zeros((reps, m), np.int64)
+    for j, (v, cdf) in enumerate(L):
+        s = idx == j; D[s] = v[np.minimum(np.searchsorted(cdf, u[s], side='right'), len(v) - 1)]
+    return 100.0 * np.mean([p_low_subset(D[i, use[i]]) < 0.05 for i in range(reps)])
+
+
+def fresh2_ref(fn=FRESH2_NOTE):
+    """note table -> {'full': [seed0, seed1], 'half': [...]} at 2774 flat, rows 'fresh1 without P006 | two-stage[, gap x 0.5]'"""
+    out = {}
+    for l in open(fn, encoding='utf-8'):
+        m = re.match(r'^\| fresh1 without P006 \| two-stage(, gap x 0\.5)? \| [\d.]+ \| \**([\d.]+) \(([\d.]+)\)\** \|', l)
+        if m:
+            out['half' if m.group(1) else 'full'] = [float(m.group(2)), float(m.group(3))]
+    return out
+
+
+def c44_cmp(got, ref, tol=1.0):
+    """mismatches of method 2 against both seeds of the note (tolerance tol points)"""
+    bad = ['note row %s missing' % k for k in ('full', 'half') if k not in ref]
+    bad += ['%s gap %.1f vs note %.1f' % (k, got[k], r) for k in got if k in ref for r in ref[k] if abs(got[k] - r) > tol]
+    return bad
+
+
+def c44_fresh2_power(reps=100000, seed=11):
+    """second method for the FRESH-2 no-P006 power (tools/power_fresh2.py --drop hospital_easy_P006, results/main/fresh2_power_p006.md):
+    at 2774 flat, two-stage, full and half gap, within 1.0 pt of both seeds; gap x 0 must reject <= 5 %; self-tests: p_low_subset =
+    brute force, planted note value (52.1 -> 54.1) and planted data (P006 kept in) must both FAIL"""
+    rng = np.random.default_rng(seed); bad = []
+    for _ in range(200):
+        d = rng.integers(-9, 10, rng.integers(1, 12)); x = np.array([abs(v) for v in d if v])
+        sg = 1 - 2 * ((np.arange(2 ** len(x))[:, None] >> np.arange(len(x))) & 1)
+        if abs(p_low_subset(d) - (float(((sg @ x) <= d.sum()).mean()) if len(x) else 1.0)) > 1e-12:
+            bad.append('p_low_subset != brute force on %s' % list(d)); break
+    F = fresh1_discordant(); tot = tuple(int(sum(f[i] for f in F.values())) for i in range(3))
+    if tot[0] != 1838 or tot[1] - tot[2] != -15 or len(F) != 12:
+        bad.append('counts without P006 %d flights, flat %d, d %+d (note: 12, 1838, -15)' % (len(F), tot[0], tot[1] - tot[2]))
+    Fl = list(F.values())
+    got = dict(full=power_m2(Fl, 2774, reps, seed, 1.0), half=power_m2(Fl, 2774, reps, seed + 1, 0.5))
+    null = power_m2(Fl, 2774, reps // 4, seed + 2, 0.0)
+    if null > 5.0:
+        bad.append('gap x 0 rejects %.1f %% > 5 %%' % null)
+    ref = fresh2_ref(); bad += c44_cmp(got, ref)
+    plant_ref = {k: list(v) for k, v in ref.items()}; plant_ref['full'][0] += 2.0              # planted note value
+    t1 = bool(c44_cmp(got, plant_ref))
+    Fp = list(fresh1_discordant(drop=None).values())                                         # planted data: P006 kept
+    t2 = bool(c44_cmp(dict(full=power_m2(Fp, 2774, reps // 4, seed + 3, 1.0)), ref))
+    if not (t1 and t2):
+        bad.append('self-test did not fail (planted note %s, planted data %s)' % (t1, t2))
+    diff = {k: max(abs(got[k] - r) for r in ref.get(k, [np.nan])) for k in got}
+    report('C44', 'FAIL' if bad else 'PASS', 'FRESH-2 power without P006, second method (analytic d law, subset-sum p)',
+           '%d flights, flat %d, only-dpp %d / only-cube %d; 2774 flat two-stage: full gap %.2f %% vs note %s (max diff %.2f pt), half gap %.2f %% vs %s (max diff %.2f pt); gap x 0 %.2f %%; %d reps, seed %d, SE <= %.2f pt; planted self-tests FAIL as planted: note %s, data %s'
+           % (len(F), tot[0], tot[1], tot[2], got['full'], ref.get('full'), diff['full'], got['half'], ref.get('half'), diff['half'], null, reps, seed,
+              50 / np.sqrt(reps), t1, t2) + ('; MISMATCH ' + ', '.join(bad) if bad else ''))
+
+
 PROV = 'PROVISIONAL-936'
 BASELINE_ARMS = ('dpp2d', 'ssc')
 
@@ -783,7 +902,7 @@ def main(argv=None):
     lab = labels(); R = {rid: run_rows(rid) for rid in RUNS31}
     C = dict(C1=lambda: c1_counts(lab, R), C2=lambda: c2_k(R), C3=lambda: c3_keyframes(lab), C6=lambda: c6_fail_rule(R),
              C7=lambda: c7_page(R), C8=lambda: c8_bootstrap(R, lab), C9=lambda: c9_paired_test(R, lab),
-             C10=lambda: c10_block_length(R, lab), C11=lambda: c11_headline(R, lab), C14=c14_texts, C15=lambda: c15_incumbent(lab), C23=c23_fresh, C24=c24_provisional, C25=c25_gates, C36=c36_nms_identity, C37=c37_rep5, C38=c38_fresh_gates, C39=c39_fresh_labels, C40=lambda: c40_j2b(lab), C41=lambda: c41_holm(lab), C42=lambda: c42_lofo(lab), C43=c43_p006,
+             C10=lambda: c10_block_length(R, lab), C11=lambda: c11_headline(R, lab), C14=c14_texts, C15=lambda: c15_incumbent(lab), C23=c23_fresh, C24=c24_provisional, C25=c25_gates, C36=c36_nms_identity, C37=c37_rep5, C38=c38_fresh_gates, C39=c39_fresh_labels, C40=lambda: c40_j2b(lab), C41=lambda: c41_holm(lab), C42=lambda: c42_lofo(lab), C43=c43_p006, C44=c44_fresh2_power,
              C4=c4_reproduce, C5=c5_ground_truth, C12=lambda: c12_planarity(lab), C13=c13_canaries)
     only = [c.strip() for c in a.only.split(',') if c.strip()]
     for cid in only or [c for c in C if not (a.quick and c in ('C4', 'C5', 'C12', 'C13'))]:
