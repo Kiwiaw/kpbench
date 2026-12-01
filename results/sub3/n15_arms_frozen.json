@@ -1,0 +1,29 @@
+{
+  "what": "N15 layout control (T64): frozen arm strings, draw seeds and read-out settings. Other preregs reference this file by path; do not copy its values.",
+  "frozen": "2026-12-01",
+  "prereg": "results/sub3/n15_layout_control_prereg.md",
+  "pickers_commit": "074100f1",
+  "arms": {
+    "random": "n15_random",
+    "random_spread": "n15_rspread",
+    "claim": "dpp0.5",
+    "claim_reference": "cube0.5"
+  },
+  "arm_notes": {
+    "n15_random": "K candidates with depth uniformly at random (kpbench/pickers.py pick_n15_random)",
+    "n15_rspread": "= n15_rspread0.5: 0.5 m cubes in random order, round robin, random member per cube (pick_n15_rspread)"
+  },
+  "draw_seed": "pickers.frame_seed(u, v), one draw per frame",
+  "draw_seed_list": ["frame_seed"],
+  "replicates": 1,
+  "K": {"endpoint": 400, "descriptive": [100]},
+  "pool": "frame RaCo candidates with depth; matcher lg, ap3p, map same",
+  "claim_runs": {
+    "dpp0.5_K400": "raco_dpp0.5_K400_same_lg_g-cube0.5-fresh-K400",
+    "cube0.5_K400": "raco_cube0.5_K400_same_lg_g-cube0.5-fresh-K400"
+  },
+  "frames": {"split": "FRESH-1", "flat": "plane_frac >= 0.85", "flights": 13, "n_flat_rep5_claim_pair": 2063, "rep5_column": 8},
+  "bootstrap": {"block_frames": 20, "n_boot": 10000, "seed_list": [0], "flight_cluster_seed_list": [0]},
+  "rule": "KILL if the block-bootstrap 95 % interval of (G_claim - G_layout) includes 0 or lies below it; KEEP if it lies above 0 AND dpp0.5 kappa > cube0.5 kappa in >= 10 of 13 flights; else neither (INCONCLUSIVE)",
+  "validity": {"pooled_claim_rep5": {"dpp0.5": 0.3518, "cube0.5": 0.2455}, "tol": 0.0005}
+}
