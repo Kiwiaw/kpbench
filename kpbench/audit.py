@@ -55,6 +55,10 @@ WARN = correct but fragile or misleading. Checks:
                    fresh2_power_p006.md): per-flight discordant counts via FRESH_set.json + fail_flags, exact trinomial law of each
                    flight's d, subset-sum sign-flip p; 2774 flat two-stage power at the full and half gap within 1.0 pt of both
                    seeds, gap x 0 <= 5 %; planted note value and planted data (P006 kept) must FAIL (SUB2 ticket T68, 1 Dec)
+  C45 timing       second method for the selection timing harness: span check of tools/select_time.py, t55_lazy.py, f4_timing.py
+                   (picker call only); single-thread child; timeit per frame (warm-up dropped, median + IQR) vs f4_timing --dry
+                   select A on the 4 prereg cost points (|A - B| <= gap to neighbour point); planted 10 ms +-1 ms; eager vs lazy
+                   dpp on the same frames (results/audit/2026-12-02_timing_audit.md, SUB2 ticket T69, 2 Dec)
 """
 import os, re, json, gzip, glob, subprocess, tempfile, datetime
 import numpy as np
@@ -649,7 +653,128 @@ def c44_fresh2_power(reps=100000, seed=11):
               50 / np.sqrt(reps), t1, t2) + ('; MISMATCH ' + ', '.join(bad) if bad else ''))
 
 
-PROV = 'PROVISIONAL-936'
+C45_NOTE = os.path.join(REPO, 'results', 'audit', '2026-12-02_timing_audit.md')
+C45_POINTS = (('cube0.5', 100), ('cube0.5', 400), ('dpplazy0.5', 100), ('dpplazy0.5', 400))
+C45_THREADS = ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'NUMEXPR_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS')
+
+
+def c45_spans():
+    """source check: each harness times one picker call expression, candidate arrays built outside the timer, one timed line for all rules"""
+    def src(fn, a=None, b=None):
+        s = open(os.path.join(REPO, 'tools', fn), encoding='utf-8').read()
+        return s[s.index(a):s.index(b)] if a else s
+    S = {'select_time.py': (src('select_time.py'), r't0 = time\.perf_counter\(\); idx = pk\[p\]\(u, v, s, z, K\); best = min\(best, time\.perf_counter\(\) - t0\)',
+                            r'u, v, s, z = fr\(f\)', 'perf_counter()', 2),
+         't55_lazy.py': (src('t55_lazy.py'), r't0 = time\.perf_counter\(\); pk\[p\]\(\*x, K\); best = min\(best, time\.perf_counter\(\) - t0\)',
+                         r'x = fr\(f\)', 'perf_counter()', 2),
+         'f4_timing.py dry': (src('f4_timing.py', 'def dry(', 'def main('), r"with t\('select'\):\n\s+fn\(u, v, s, z, K\)\n\s+t\.next_frame\(\)",
+                              r"astype\(float\) for k in 'uvsz'", "with t(", 1)}
+    bad = []
+    for k, (s, timed, outside, tok, n) in S.items():
+        if len(re.findall(timed, s)) != 1 or not re.search(outside, s) or s.count(tok) != n:
+            bad.append('%s: timed span is not the single picker call' % k)
+    return bad
+
+
+def c45_child(out, n_frames=60):
+    """timing child (threads = 1 set by the parent before this process imported numpy): method A = tools/f4_timing.py dry(),
+    method B = timeit per frame (4 repeats, first dropped, median), planted 10 ms, eager vs lazy; writes JSON to out"""
+    import sys, time, timeit, platform
+    sys.path.insert(0, os.path.join(REPO, 'tools')); import f4_timing as F4
+    from . import pickers
+    try:
+        from threadpoolctl import threadpool_info
+        tp = ['%s %s' % (d.get('internal_api'), d.get('num_threads')) for d in threadpool_info()]
+    except Exception as e:                                                       # noqa: BLE001
+        tp = ['threadpoolctl unavailable: %s' % e]
+    micro = json.load(open(os.path.join(REPO, 'splits.json')))['micro']; fr = []      # same frames as F4.dry
+    for fid, qs in micro.items():
+        c = np.load(os.path.join(REPO, 'cache', '%s_raco.npz' % fid.replace('/', '_')))
+        for f in qs:
+            n = int(c['n'][f]); fr.append(tuple(c[k][f, :n].astype(float) for k in 'uvsz'))
+    n_all = len(fr); fr = fr[::max(1, len(fr) // n_frames)][:n_frames]
+    t0 = time.perf_counter(); dry = F4.dry(n_frames=n_frames); t_dry = time.perf_counter() - t0
+    A = {}
+    for l in dry:
+        m = re.match(r'^\| (\S+) K(\d+) \| (\d+) \| (\d+) \| ([\d.]+) \| ([\d.]+) \|', l)
+        if m:
+            A['%s K%s' % (m.group(1), m.group(2))] = dict(frames=int(m.group(3)), reps=int(m.group(4)), a=float(m.group(5)), b=float(m.group(6)))
+
+    def tb(fn, K):
+        per = []; c0 = time.process_time()
+        for u, v, s, z in fr:
+            r = timeit.Timer(lambda: fn(u, v, s, z, K)).repeat(4, 1)
+            per.append(1e3 * float(np.median(r[1:])))
+        per = np.array(per); q = np.percentile(per, [25, 50, 75])
+        return dict(mean=float(per.mean()), med=float(q[1]), iqr=[float(q[0]), float(q[2])], cpu=1e3 * (time.process_time() - c0) / (4 * len(fr)))
+
+    def ta(fn, K, repeats=3):                                                  # A harness, same loop as F4.dry
+        t = F4.StageTimer()
+        for _ in range(repeats + 1):
+            for u, v, s, z in fr:
+                with t('select'):
+                    fn(u, v, s, z, K)
+                t.next_frame()
+            t.next_repeat()
+        return float(F4.est_a(t.table())[1])
+
+    cube = pickers.parse('cube0.5')
+
+    def plant(u, v, s, z, K):
+        F4.spin(10.0); return cube(u, v, s, z, K)
+    B = {'%s K%d' % (p, K): tb(pickers.parse(p), K) for p, K in C45_POINTS}
+    B['dpp0.5 K100'] = tb(pickers.parse('dpp0.5'), 100)
+    P = dict(a0=ta(cube, 100), a1=ta(plant, 100), b0=tb(cube, 100), b1=tb(plant, 100))
+    lz, eg = pickers.parse('dpplazy0.5'), pickers.parse('dpp0.5')
+    same = sum(bool(np.array_equal(lz(*x, 100), eg(*x, 100))) for x in fr)
+    json.dump(dict(A=A, B=B, P=P, same_k100=same, frames=len(fr), n_micro=n_all, t_dry=t_dry, tp=tp,
+                   env={k: os.environ.get(k) for k in C45_THREADS},
+                   machine='%s, %d logical cores, numpy %s, Python %s' % (platform.processor() or platform.machine(), os.cpu_count(), np.__version__, platform.python_version())),
+              open(out, 'w'))
+
+
+def c45_timing():
+    """second method for the selection timing harness (SUB2 ticket T69): see results/audit/2026-12-02_timing_audit.md for the rule"""
+    import sys, time
+    bad = c45_spans(); env = dict(os.environ, **{k: '1' for k in C45_THREADS})
+    out = os.path.join(tempfile.mkdtemp(), 'c45.json'); t0 = time.perf_counter()
+    subprocess.run([sys.executable, '-c', 'from kpbench.audit import c45_child; c45_child(%r)' % out], cwd=REPO, env=env, check=True)
+    J = json.load(open(out)); rt = time.perf_counter() - t0; A, B, P = J['A'], J['B'], J['P']
+    names = ['%s K%d' % pk for pk in C45_POINTS]; a = [A[k]['a'] for k in names]; g = [abs(a[i + 1] - a[i]) for i in range(3)]
+    gap = [g[0], min(g[0], g[1]), min(g[1], g[2]), g[2]]
+    rows = ['| point | A f4_timing select ms | B timeit mean ms | B median [IQR] ms | B process_time ms/call | abs(A - B) | gap to neighbour | result |', '|---|---|---|---|---|---|---|---|']
+    for i, k in enumerate(names):
+        d = abs(a[i] - B[k]['mean']); ok = d <= gap[i]
+        bad += [] if ok else ['point %d %s |A-B| %.3f > gap %.3f' % (i + 1, k, d, gap[i])]
+        rows.append('| %d %s | %.3f | %.3f | %.3f [%.3f, %.3f] | %.3f | %.3f | %.3f | %s |' % (i + 1, k, a[i], B[k]['mean'], B[k]['med'], *B[k]['iqr'], B[k]['cpu'], d, gap[i], 'PASS' if ok else 'FAIL'))
+    pa, pb = P['a1'] - P['a0'], P['b1']['mean'] - P['b0']['mean']
+    pok = abs(pa - 10) <= 1 and abs(pb - 10) <= 1; bad += [] if pok else ['planted 10 ms: A %.2f, B %.2f' % (pa, pb)]
+    thr = all(v == '1' for v in J['env'].values()) and all(t.endswith(' 1') for t in J['tp'] if 'unavailable' not in t)
+    if not thr:
+        bad.append('child not single-threaded: %s %s' % (J['env'], J['tp']))
+    eg = A.get('dpp0.5 K100', {}).get('a'), A.get('dpp0.5 K400', {}).get('a'), A['dpplazy0.5 K100']['a'], A['dpplazy0.5 K400']['a']
+    L = ['## Results (written by `python -m kpbench.audit --only C45`, %s)' % datetime.date.today().isoformat(), '',
+         'Verdict: **%s**%s' % ('FAIL' if bad else 'PASS', ' (' + '; '.join(bad) + ')' if bad else ''), '',
+         'Frames: %d of %d MICRO query frames (F4 dry subsample); A = 3 kept repeats after 1 warm-up, B = 3 kept timeit repeats after 1 warm-up per frame. Machine: %s. Threads: %s; threadpoolctl %s. C45 runtime %.0f s (dry run %.0f s).'
+         % (J['frames'], J['n_micro'], J['machine'], ', '.join('%s=%s' % kv for kv in J['env'].items()), '; '.join(J['tp']) or 'no BLAS pool loaded', rt, J['t_dry']), '',
+         '### Cost points', ''] + rows + ['',
+         '### Spans', '', 'select_time.py, t55_lazy.py, f4_timing.py dry: %s; method B times `fn(u, v, s, z, K)` in a timeit lambda with arrays built outside.'
+         % ('MISMATCH' if any('span' in b for b in bad) else 'one picker call per timer, arrays outside, one timed line for every rule'), '',
+         '### Planted 10 ms (cube0.5 K100 + 10 ms busy-wait inside the call)', '',
+         'A: %.3f -> %.3f ms, recovered %.3f ms; B: %.3f -> %.3f ms, recovered %.3f ms; rule +-1 ms -> %s' % (P['a0'], P['a1'], pa, P['b0']['mean'], P['b1']['mean'], pb, 'PASS' if pok else 'FAIL'), '',
+         '### Eager dpp0.5 vs lazy dpplazy0.5 (same %d frames, report only)' % J['frames'], '',
+         'A (f4 dry): K100 eager %.2f vs lazy %.2f ms (%.1fx); K400 eager %.2f vs lazy %.2f ms (%.1fx). B (timeit): K100 eager %.2f vs lazy %.2f ms (%.1fx). Identical K100 picks on %d / %d frames.'
+         % (eg[0], eg[2], eg[0] / eg[2], eg[1], eg[3], eg[1] / eg[3], B['dpp0.5 K100']['mean'], B['dpplazy0.5 K100']['mean'],
+            B['dpp0.5 K100']['mean'] / B['dpplazy0.5 K100']['mean'], J['same_k100'], J['frames']), '',
+         'Command: `python -m kpbench.audit --only C45` (child: `python -c "from kpbench.audit import c45_child; ..."` with the thread variables = 1).']
+    txt = open(C45_NOTE, encoding='utf-8').read().split('## Results')[0].rstrip() + '\n\n' + '\n'.join(L) + '\n'
+    open(C45_NOTE, 'w', encoding='utf-8').write(txt)
+    report('C45', 'FAIL' if bad else 'PASS', 'selection timing harness, second method (timeit vs f4_timing StageTimer, planted 10 ms, threads 1)',
+           '%d frames; A/B ms: %s; planted A %.2f B %.2f ms; eager/lazy K100 A %.1fx B %.1fx; %.0f s' % (J['frames'], ', '.join('%s %.2f/%.2f' % (k, A[k]['a'], B[k]['mean']) for k in names), pa, pb,
+           eg[0] / eg[2], B['dpp0.5 K100']['mean'] / B['dpplazy0.5 K100']['mean'], rt) + ('; MISMATCH ' + ', '.join(bad) if bad else ''))
+
+
+PROV ='PROVISIONAL-936'
 BASELINE_ARMS = ('dpp2d', 'ssc')
 
 
@@ -902,7 +1027,7 @@ def main(argv=None):
     lab = labels(); R = {rid: run_rows(rid) for rid in RUNS31}
     C = dict(C1=lambda: c1_counts(lab, R), C2=lambda: c2_k(R), C3=lambda: c3_keyframes(lab), C6=lambda: c6_fail_rule(R),
              C7=lambda: c7_page(R), C8=lambda: c8_bootstrap(R, lab), C9=lambda: c9_paired_test(R, lab),
-             C10=lambda: c10_block_length(R, lab), C11=lambda: c11_headline(R, lab), C14=c14_texts, C15=lambda: c15_incumbent(lab), C23=c23_fresh, C24=c24_provisional, C25=c25_gates, C36=c36_nms_identity, C37=c37_rep5, C38=c38_fresh_gates, C39=c39_fresh_labels, C40=lambda: c40_j2b(lab), C41=lambda: c41_holm(lab), C42=lambda: c42_lofo(lab), C43=c43_p006, C44=c44_fresh2_power,
+             C10=lambda: c10_block_length(R, lab), C11=lambda: c11_headline(R, lab), C14=c14_texts, C15=lambda: c15_incumbent(lab), C23=c23_fresh, C24=c24_provisional, C25=c25_gates, C36=c36_nms_identity, C37=c37_rep5, C38=c38_fresh_gates, C39=c39_fresh_labels, C40=lambda: c40_j2b(lab), C41=lambda: c41_holm(lab), C42=lambda: c42_lofo(lab), C43=c43_p006, C44=c44_fresh2_power, C45=c45_timing,
              C4=c4_reproduce, C5=c5_ground_truth, C12=lambda: c12_planarity(lab), C13=c13_canaries)
     only = [c.strip() for c in a.only.split(',') if c.strip()]
     for cid in only or [c for c in C if not (a.quick and c in ('C4', 'C5', 'C12', 'C13'))]:
