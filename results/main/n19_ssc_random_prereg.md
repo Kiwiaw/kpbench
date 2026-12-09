@@ -28,3 +28,7 @@ Positioning ed. 42: SSC (Bailo et al. 2018) is the standard 2D spread baseline t
 
 ## Smoke (7 Dec, laptop, tools/n19_smoke.py)
 60 MICRO frames, K100: ssc 60/60 return 100 distinct valid picks, deterministic 60/60; n15_random 60/60, deterministic 60/60. Dispatch kill (either picker fails to return K picks on any frame) not met. No fail number read.
+
+## Addendum 2026-12-09 (engineer, dispatch 2026-12-09T13:15 SUB4), written before any N19 row exists
+- Check: this file entered git in b21a8c0c (7 Dec 15:07) and is unchanged since; results/runs has no ssc / n15_random rows -> rule fixed without outcome data. The SSC KILL (<= 210 flat fails) above is not edited.
+- Extra read rule (wording only, no new test): if |ssc - dpp0.5| <= 26 flat fails of 1813 (1.44 pt, the DEV 10 % guard of the 9 Dec power note), the paper claim is worded "spreading" (any 2D/3D spread), not "DPP". Applies together with, never instead of, the KILL.
