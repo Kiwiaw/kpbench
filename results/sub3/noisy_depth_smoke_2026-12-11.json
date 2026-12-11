@@ -1,0 +1,54 @@
+{
+ "oldtown/P001": {
+  "0.0": {
+   "mean": 1.0,
+   "min": 1.0,
+   "frames_identical": 240,
+   "n": 240
+  },
+  "0.01": {
+   "mean": 0.8959,
+   "min": 0.7,
+   "frames_identical": 1,
+   "n": 240
+  },
+  "0.05": {
+   "mean": 0.8171,
+   "min": 0.63,
+   "frames_identical": 0,
+   "n": 240
+  },
+  "0.1": {
+   "mean": 0.786,
+   "min": 0.61,
+   "frames_identical": 0,
+   "n": 240
+  }
+ },
+ "hospital/P041": {
+  "0.0": {
+   "mean": 1.0,
+   "min": 1.0,
+   "frames_identical": 153,
+   "n": 153
+  },
+  "0.01": {
+   "mean": 0.8203,
+   "min": 0.64,
+   "frames_identical": 0,
+   "n": 153
+  },
+  "0.05": {
+   "mean": 0.7538,
+   "min": 0.58,
+   "frames_identical": 0,
+   "n": 153
+  },
+  "0.1": {
+   "mean": 0.7217,
+   "min": 0.53,
+   "frames_identical": 0,
+   "n": 153
+  }
+ }
+}
