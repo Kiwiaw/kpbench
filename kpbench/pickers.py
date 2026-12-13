@@ -37,6 +37,8 @@ Names:
   dppmr<c>a<alpha>b<beta>t<tau> dppm's per-frame sigma = c x median depth + dppr's past-frame track bonus r^beta
   dpps<n>[q|l|e] dpp0.5 with a per-depth-slice cap ceil(K/n) (T12, docs/t12_dpps.md): q quantile, l log, e equal-width slices
   dppl<c>[a<alpha>] dpp with a per-point scale l_i = c x z_i (Gibbs kernel): spread measured relative to depth (~ angle c rad)
+  nz<r>+<picker>  <picker> fed noisy depth z (1 + r e), e ~ N(0,1) fixed per (flight, frame) (T80, results/sub3/noisy_depth_prereg_2026-12-11.md);
+               only the picker sees it; nz0+<picker> = <picker> exactly
 A picker returns candidate indices (at most K; fewer only when the frame has too few candidates).
 To add a picker: write a function (u, v, s, z, K) -> indices and register it in PICKERS or in parse().
 """
@@ -552,6 +554,26 @@ def pick_n15_rspread(size=0.5):
     return f
 
 
+def pick_nz(r, inner):
+    """T80 noisy depth: inner picker sees z' = z (1 + r e), clipped to [0.01 z, just below DEPTH_MAX]; no-depth candidates
+    (z >= DEPTH_MAX) stay no-depth. e ~ N(0, 1) per candidate, seed [0, crc32('<flight id>/<frame>')], same draw as
+    tools/noisy_depth_smoke.py. Needs ctx=(Flight, Cands, frame) for the seed only (marked needs_past, so evaluate allows it);
+    ctx is passed on to inner if it needs it."""
+    import zlib
+    top = np.nextafter(DEPTH_MAX, 0)
+    def f(u, v, s, z, K, ctx=None, de=None):
+        kw = {}
+        if getattr(inner, 'needs_ctx', False) or getattr(inner, 'needs_past', False): kw['ctx'] = ctx
+        if getattr(inner, 'needs_desc', False): kw['de'] = de
+        if r > 0:
+            F, _, q = ctx
+            e = np.random.default_rng([0, zlib.crc32(('%s/%d' % (F.id, q)).encode())]).standard_normal(len(z))
+            z = np.where(z < DEPTH_MAX, np.clip(z * (1 + r * e), 0.01 * z, top), z)
+        return inner(u, v, s, z, K, **kw)
+    f.needs_past = True                     # reads only ctx's flight id and frame index (no pose, no other frame): not an oracle
+    f.needs_ctx = getattr(inner, 'needs_ctx', False); f.needs_desc = getattr(inner, 'needs_desc', False)
+    return f
+
 PICKERS = {'score': pick_score, 'sd': pick_sd, 'grid': pick_grid, 'grid10x8': pick_grid10x8,
            'fps': pick_fps(True), 'fps0': pick_fps(False), 'n15_random': pick_n15_random}
 
@@ -884,6 +906,9 @@ def parse(name):
     if re.fullmatch(r'evo_[A-Za-z0-9_]+', name):                       # code-search result: kpbench/evolved/<name>.py
         import importlib
         return importlib.import_module('kpbench.evolved.' + name).pick
+    m = re.fullmatch(r'nz([0-9.]+)\+(.+)', name)
+    if m:
+        return pick_nz(float(m.group(1)), parse(m.group(2)))
     m = re.fullmatch(r'n15_rspread([0-9.]+)?', name)
     if m:
         return pick_n15_rspread(float(m.group(1) or 0.5))

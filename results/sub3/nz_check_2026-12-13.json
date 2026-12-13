@@ -1,0 +1,39 @@
+{
+ "identity": {
+  "K100": {
+   "frames": 393,
+   "differ": 0
+  },
+  "K400": {
+   "frames": 393,
+   "differ": 0
+  }
+ },
+ "overlap": {
+  "0.01": {
+   "mean": 0.8665,
+   "min": 0.64,
+   "frames_identical": 1,
+   "n": 393,
+   "nondeterministic": 0
+  },
+  "0.05": {
+   "mean": 0.7924,
+   "min": 0.58,
+   "frames_identical": 0,
+   "n": 393,
+   "nondeterministic": 0
+  },
+  "0.1": {
+   "mean": 0.761,
+   "min": 0.53,
+   "frames_identical": 0,
+   "n": 393,
+   "nondeterministic": 0
+  }
+ },
+ "nodepth": {
+  "candidates_no_depth": 1224,
+  "validity_flips_r10": 0
+ }
+}
