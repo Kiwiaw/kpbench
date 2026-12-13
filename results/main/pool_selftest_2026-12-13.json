@@ -1,0 +1,31 @@
+{
+ "null": {
+  "sims": 400,
+  "reject_strat": 0.018,
+  "reject_unstrat": 0.015,
+  "mean_diff_pt": 0.004,
+  "mean_hi95": 0.462
+ },
+ "planted_1p28": {
+  "sims": 400,
+  "reject_strat": 1.0,
+  "reject_unstrat": 1.0,
+  "mean_diff_pt": -1.29,
+  "mean_hi95": -0.867
+ },
+ "null_keep070": {
+  "sims": 400,
+  "reject_strat": 0.035,
+  "reject_unstrat": 0.033,
+  "mean_diff_pt": 0.008,
+  "mean_hi95": 0.572
+ },
+ "planted_1p28_keep070": {
+  "sims": 400,
+  "reject_strat": 1.0,
+  "reject_unstrat": 1.0,
+  "mean_diff_pt": -1.274,
+  "mean_hi95": -0.744
+ },
+ "verdict": "PASS"
+}
