@@ -17,12 +17,14 @@ from kpbench.stats import paired_diff
 HALVES = [('A', 31, 1813, 0.106), ('B', 13, 2075, 0.0299)]
 
 
-def draw(rng, rel_drop, keep=0.8, conc=20.0):
+def draw(rng, rel_drop, keep=0.8, conc=20.0, spread=0.0):
+    """spread > 0: each flight's relative drop = rel_drop (1 + spread u), u ~ U(-1, 1), clipped to [0, 1 - keep] (uneven effect)."""
     fl, st, fa, fb = [], [], [], []
     for name, nf, n, p in HALVES:
         sizes = np.full(nf, n // nf); sizes[: n - sizes.sum()] += 1
         for i, k in enumerate(sizes):
-            r = rng.beta(p * conc, (1 - p) * conc); rc = r * (1 - rel_drop)
+            rd = float(np.clip(rel_drop * (1 + spread * rng.uniform(-1, 1)), 0, 1 - keep)) if spread else rel_drop
+            r = rng.beta(p * conc, (1 - p) * conc); rc = r * (1 - rd)
             b = rng.random(k) < r
             q = (rc - keep * r) / (1 - keep)          # redraw rate so the candidate's marginal rate is rc (>= 0 for rel_drop <= 0.2)
             a = np.where(rng.random(k) < keep, b, rng.random(k) < q)
@@ -51,5 +53,32 @@ def main(sims=400, n_boot=1000):
     json.dump(out, open(os.path.join(REPO, 'results', 'main', 'pool_selftest_2026-12-13.json'), 'w'), indent=1)
 
 
+def coverage(rel_drop, sims, n_boot, seed, keep, spread):
+    """Two-sided 95 % CI coverage of the true expected pooled diff (0 under the null) and power = share with hi95 < 0."""
+    rng = np.random.default_rng(seed); cov = rej = 0; ds = []
+    true = -100 * rel_drop * sum(n * p for _, _, n, p in HALVES) / sum(n for _, _, n, _ in HALVES)
+    for i in range(sims):
+        fl, st, fa, fb = draw(rng, rel_drop, keep, spread=spread)
+        d, lo, hi = strat_paired_diff(fa, fb, fl, st, n_boot, seed=i); cov += lo <= true <= hi; rej += hi < 0; ds.append(d)
+    return dict(sims=sims, keep=keep, spread=spread, true_pt=round(true, 3), mean_diff_pt=round(float(np.mean(ds)), 3),
+                coverage=round(cov / sims, 3), reject=round(rej / sims, 3))
+
+
+def main14(sims=200, n_boot=1000):
+    """dispatch 2026-12-14T13:11 MAIN: null coverage in 92-98 % and planted 1.2 pt pooled drop found in >= 80 % of 200 sets;
+    also with an uneven per-flight effect (spread 1: relative drop 0 to 2x per flight), the 13 Dec catch."""
+    rel = 1.2 / (100 * sum(n * p for _, _, n, p in HALVES) / sum(n for _, _, n, _ in HALVES))   # 1.2 pt of 6.53 % = 18.4 % rel.
+    out = {}
+    for k, (rd, keep, sp, sd) in dict(null_k080=(0, .8, 0, 11), null_k070=(0, .7, 0, 12), drop1p2_k080=(rel, .8, 0, 13),
+                                       drop1p2_k070=(rel, .7, 0, 14), drop1p2_k070_uneven=(rel, .7, 1.0, 15)).items():
+        out[k] = coverage(rd, sims, n_boot, sd, keep, sp); print(k, out[k], flush=True)
+    nulls = [v['coverage'] for k, v in out.items() if k.startswith('null')]
+    pw = [v['reject'] for k, v in out.items() if k.startswith('drop')]
+    out['rule'] = 'KILL if null coverage outside 0.92-0.98 or any planted 1.2 pt case found in < 0.80 of sets'
+    out['verdict'] = 'PASS' if all(.92 <= c <= .98 for c in nulls) and min(pw) >= .80 else 'KILL'
+    print(out['verdict'])
+    json.dump(out, open(os.path.join(REPO, 'results', 'main', 'pool_selftest_2026-12-14.json'), 'w'), indent=1)
+
+
 if __name__ == '__main__':
-    main()
+    main14() if sys.argv[1:] == ['--d14'] else main()

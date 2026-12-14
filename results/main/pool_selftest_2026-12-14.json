@@ -1,0 +1,49 @@
+{
+ "null_k080": {
+  "sims": 200,
+  "keep": 0.8,
+  "spread": 0,
+  "true_pt": 0.0,
+  "mean_diff_pt": 0.009,
+  "coverage": 0.92,
+  "reject": 0.045
+ },
+ "null_k070": {
+  "sims": 200,
+  "keep": 0.7,
+  "spread": 0,
+  "true_pt": 0.0,
+  "mean_diff_pt": -0.011,
+  "coverage": 0.955,
+  "reject": 0.02
+ },
+ "drop1p2_k080": {
+  "sims": 200,
+  "keep": 0.8,
+  "spread": 0,
+  "true_pt": -1.2,
+  "mean_diff_pt": -1.183,
+  "coverage": 0.92,
+  "reject": 1.0
+ },
+ "drop1p2_k070": {
+  "sims": 200,
+  "keep": 0.7,
+  "spread": 0,
+  "true_pt": -1.2,
+  "mean_diff_pt": -1.21,
+  "coverage": 0.965,
+  "reject": 1.0
+ },
+ "drop1p2_k070_uneven": {
+  "sims": 200,
+  "keep": 0.7,
+  "spread": 1.0,
+  "true_pt": -1.2,
+  "mean_diff_pt": -1.151,
+  "coverage": 0.94,
+  "reject": 0.985
+ },
+ "rule": "KILL if null coverage outside 0.92-0.98 or any planted 1.2 pt case found in < 0.80 of sets",
+ "verdict": "PASS"
+}
