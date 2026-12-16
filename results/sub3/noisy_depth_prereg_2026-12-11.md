@@ -22,3 +22,11 @@ On cached candidates of the 2 MICRO flights (cache/*_raco.npz; the MICRO flight 
 
 ## To build before the ask
 A picker string for kpbench.run, e.g. `nz0.05+dpp0.5` (depth-noise wrapper in kpbench/pickers.py parse()), with a test that `nz0+dpp0.5` returns the dpp0.5 picks exactly. Cost [P]: 3 arms x 2.76 GPU-h (board K100 per arm, queue estimate scaled 18571/13440) = 8.3 GPU-h.
+
+## Addendum 2026-12-16 (engineer, dispatch 2026-12-16T13:10 SUB3): ladder top + estimated-depth arm, before any row
+Still no noisy-depth fail number exists (held item Qx-t80-noisy-depth not run). Everything above stays; added:
+- r = 0.20 arm (`nz0.2+dpp0.5`), same noise model and seeds. Ladder now 0.01 / 0.05 / 0.10 / 0.20.
+- One estimated-depth arm: dpp0.5 fed monocular predicted depth instead of z (scale-aligned per frame to GT by median ratio, so only the relative error remains). Model: PLACEHOLDER, fixed by the SUB4 scout depth-error table (dispatch 13:10) before any row; no arm string yet (needs a committed predicted-depth picker; the dppz work in pickers.py is another session's uncommitted code and is not relied on).
+- LADDER PLACEHOLDER: the SUB4 table may move the top level (e.g. above 0.20 if every practical source is worse) once, before any row; after the first row exists the ladder is frozen.
+- Extra kill (dispatch 11:50): gain over grid at r = 0.10 < half the clean gain (3.03 / 2 = 1.52 pt) -> "needs near-GT depth", reported as a limitation, no new picker tuned.
+- Cost [P]: +2 arms x 2.76 GPU-h = +5.5, total 13.8 GPU-h; the held item (r 0.01/0.05/0.10, 8.3) needs these 2 arms added when released.
