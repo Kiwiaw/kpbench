@@ -1,0 +1,22 @@
+{
+ "overlap": {
+  "0.1": {
+   "mean": 0.761,
+   "min": 0.53,
+   "frames_identical": 0,
+   "n": 393,
+   "nondeterministic": 0
+  },
+  "0.2": {
+   "mean": 0.7289,
+   "min": 0.49,
+   "frames_identical": 0,
+   "n": 393,
+   "nondeterministic": 0
+  }
+ },
+ "flips": {
+  "0.1": 0,
+  "0.2": 0
+ }
+}
