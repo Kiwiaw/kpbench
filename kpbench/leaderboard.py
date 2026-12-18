@@ -25,15 +25,15 @@ def main(argv=None):
     for rid in sorted(os.listdir(os.path.join(RESULTS, 'runs'))):
         if not (rid.startswith(a.det + '_') and rid.endswith(suffix)):
             continue
-        rows, pf, devs = [], [], set()
+        rows, pf, fl, devs = [], [], [], set()
         for f in FLIGHTS:
             fn = os.path.join(RESULTS, 'runs', rid, slug(f) + '.json.gz')
             if not os.path.isfile(fn):
                 break
-            j = json.load(gzip.open(fn, 'rt')); rows += j['rows']; devs.add(j.get('device') or 'unknown')
+            j = json.load(gzip.open(fn, 'rt')); rows += j['rows']; fl += [f] * len(j['rows']); devs.add(j.get('device') or 'unknown')
             pf += [lab[f][str(r[1])].get('plane_frac') or 0 for r in j['rows']]
         else:
-            F = fail_flags(rows); pf = np.array(pf); b = block_ids([r[0] for r in rows], [r[1] for r in rows])
+            F = fail_flags(rows); pf = np.array(pf); b = block_ids(fl, [r[1] for r in rows])  # true flight per row (T92: row column 0 is 0)
             rep = [r[COLS.index('rep5')] for r in rows if r[COLS.index('rep5')] is not None]
             e = dict(id=rid, picker=rid[len(a.det) + 1:-len(suffix)], n=len(rows), devices=sorted(devs),
                      rep5=round(float(np.mean(rep)), 4) if rep else None)
