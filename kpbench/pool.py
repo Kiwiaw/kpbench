@@ -10,11 +10,17 @@ import numpy as np
 from .stats import N_BOOT
 
 
-def strat_paired_diff(fa, fb, blocks, strata, n_boot=N_BOOT, seed=0):
+def strat_paired_diff(fa, fb, blocks, strata, n_boot=N_BOOT, seed=0, min_flights=2):
     """candidate fa - incumbent fb (0/1 per query, same order) in points, blocks resampled inside each stratum.
-    -> (diff, lo95, hi95); hi95 = one-sided 97.5 % bound, as stats.paired_diff"""
+    -> (diff, lo95, hi95); hi95 = one-sided 97.5 % bound, as stats.paired_diff
+    Guard (T81/T92): blocks are '<flight>' or '<flight>:<q // 20>'; raises ValueError if a stratum has fewer than
+    min_flights distinct flights (row column 0 = 0 merges all flights into one, see results/audit/t92_recompute_2026-12-18.md)."""
     fa = np.asarray(fa, float); fb = np.asarray(fb, float); blocks = np.asarray(blocks); strata = np.asarray(strata)
     assert len(fa) == len(fb) == len(blocks) == len(strata)
+    for s in sorted(set(strata.tolist())):
+        nf = len({str(x).split(':')[0] for x in blocks[strata == s]})
+        if nf < min_flights:
+            raise ValueError('stratum %s has %d distinct flight id(s) in its blocks (< %d): flight column lost?' % (s, nf, min_flights))
     rng = np.random.default_rng(seed); N = len(fa); tot = np.zeros(n_boot)
     for s in sorted(set(strata.tolist())):
         m = strata == s

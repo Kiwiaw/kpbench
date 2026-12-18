@@ -64,6 +64,18 @@ def coverage(rel_drop, sims, n_boot, seed, keep, spread):
                 coverage=round(cov / sims, 3), reject=round(rej / sims, 3))
 
 
+def guard_case():
+    """T81 step 3: planted flight column = 0 (as in the committed run rows, T92) must raise; true flights must not."""
+    fl, st, fa, fb = draw(np.random.default_rng(7), 0.0)
+    q = np.concatenate([np.arange((fl == f).sum()) for f in dict.fromkeys(fl)])
+    strat_paired_diff(fa, fb, np.array(['%s:%d' % (f, i // 20) for f, i in zip(fl, q)]), st, 10)
+    try:
+        strat_paired_diff(fa, fb, np.array(['0:%d' % (i // 20) for i in q]), st, 10)
+    except ValueError as e:
+        return 'PASS (raised: %s)' % e
+    return 'FAIL (flight column 0 not caught)'
+
+
 def main14(sims=200, n_boot=1000):
     """dispatch 2026-12-14T13:11 MAIN: null coverage in 92-98 % and planted 1.2 pt pooled drop found in >= 80 % of 200 sets;
     also with an uneven per-flight effect (spread 1: relative drop 0 to 2x per flight), the 13 Dec catch."""
@@ -81,4 +93,4 @@ def main14(sims=200, n_boot=1000):
 
 
 if __name__ == '__main__':
-    main14() if sys.argv[1:] == ['--d14'] else main()
+    print(guard_case()) if sys.argv[1:] == ['--guard'] else main14() if sys.argv[1:] == ['--d14'] else main()
