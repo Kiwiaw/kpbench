@@ -909,6 +909,10 @@ def parse(name):
     m = re.fullmatch(r'nz([0-9.]+)\+(.+)', name)
     if m:
         return pick_nz(float(m.group(1)), parse(m.group(2)))
+    m = re.fullmatch(r'ed([a-z0-9]+)\+(.+)', name)
+    if m:                                                              # T80 item B: predicted depth (kpbench.estdepth)
+        from .estdepth import pick_ed
+        return pick_ed(m.group(1), parse(m.group(2)))
     m = re.fullmatch(r'n15_rspread([0-9.]+)?', name)
     if m:
         return pick_n15_rspread(float(m.group(1) or 0.5))
