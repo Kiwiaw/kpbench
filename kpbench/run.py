@@ -9,7 +9,7 @@ Flights already done are skipped unless --force. Export (kpbench.export) merges 
 """
 import re
 import os, sys, json, gzip, time, subprocess, datetime
-from .data import parse_flights, slug, KF, WIN
+from .data import parse_flights, slug, KF, WIN, FLIGHTS
 from .cache import REPO
 from .bench import run_flight, COLS
 
@@ -45,6 +45,21 @@ def device_name(matcher):
     return '%s/%s' % (socket.gethostname().split('.')[0], dev)
 
 
+def flight_index(fid):
+    """row column 0 (T92/T93): index in the 31 board flights, FRESH-1 flights 100 + index in splits_fresh.json, else 200 + crc.
+    The flight file name stays the authority; this only keeps flights apart in the row column."""
+    if fid in FLIGHTS:
+        return FLIGHTS.index(fid)
+    try:
+        fr = json.load(open(os.path.join(REPO, 'splits_fresh.json')))['fresh']
+        if fid in fr:
+            return 100 + fr.index(fid)
+    except (OSError, KeyError, ValueError):
+        pass
+    import zlib
+    return 200 + zlib.crc32(fid.encode()) % 100000
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser()
@@ -74,7 +89,7 @@ def main(argv=None):
         if os.path.isfile(fn) and not a.force:
             print('exists', fn); continue
         try:
-            rows, picks, plane = run_flight(fid, a.det, a.picker, a.K, a.map, workers=a.workers or None, save_picks=a.save_picks, matcher=a.matcher, solver=a.solver, save_inliers=a.save_inliers)
+            rows, picks, plane = run_flight(fid, a.det, a.picker, a.K, a.map, workers=a.workers or None, save_picks=a.save_picks, flight_index=flight_index(fid), matcher=a.matcher, solver=a.solver, save_inliers=a.save_inliers)
         except FileNotFoundError as e:
             print('skip', fid, e); continue
         json.dump(dict(flight=fid, rows=rows, picks=picks, device=dev, onplane=plane), gzip.open(fn, 'wt'))
