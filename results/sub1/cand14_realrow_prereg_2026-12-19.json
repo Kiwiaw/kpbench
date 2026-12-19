@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-19",
+ "candidate": 14,
+ "written_before_any_score": true,
+ "builds_on": [
+  "11 Dec rules 1-4",
+  "16 Dec addendum"
+ ],
+ "predictors": {
+  "P1": "lambda_min(H)",
+  "P2": "lambda_min(H)/n_inl",
+  "P3": "lambda_min(H)/lambda_max(H)",
+  "P4": "pcov (comparator only, never a pass)"
+ },
+ "tested": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "holm": {
+  "rules_1_4": 3,
+  "rules_2_3": 6,
+  "rule_5": 3
+ },
+ "rule5": "AUROC(P)-AUROC(rep5) paired, flight bootstrap one-sided lower bound > 0",
+ "target": "kpbench.stats.fail_flags (25 cm / 2 deg, or no pose)",
+ "no_pose": {
+  "primary": "drop from every AUROC (all predictors and rep5), report count per picker and K",
+  "sensitivity": "B = 0 fill (16 Dec), never decides",
+  "micro_count": "39 of 459"
+ },
+ "budgets": {
+  "required": [
+   "K100",
+   "K400"
+  ],
+  "info": [
+   "K200"
+  ],
+  "same_sign": [
+   "rule1",
+   "rule4",
+   "rule5"
+  ],
+  "K400_rows": "none yet, held item to write"
+ },
+ "blocks": "flight = file name",
+ "ninl_bins": "AUROC inside fixed n_inl bins; gain vanishing = restates n_inl = FAIL",
+ "kill": "all tested predictors fail any of rules 1-5, or sign flip K100 vs K400 -> tally 0/13, SUB1 closed"
+}
