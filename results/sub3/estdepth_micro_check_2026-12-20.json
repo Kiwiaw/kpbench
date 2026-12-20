@@ -1,0 +1,18 @@
+{
+ "oldtown/P001": {
+  "n": 240,
+  "overlap_mean": 0.8322,
+  "overlap_min": 0.62,
+  "frames_identical": 1,
+  "rel_err_median": 0.1004,
+  "rel_err_p90": 0.2189
+ },
+ "hospital/P041": {
+  "n": 153,
+  "overlap_mean": 0.7134,
+  "overlap_min": 0.58,
+  "frames_identical": 0,
+  "rel_err_median": 0.2398,
+  "rel_err_p90": 0.479
+ }
+}
