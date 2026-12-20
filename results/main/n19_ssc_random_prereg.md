@@ -32,3 +32,12 @@ Positioning ed. 42: SSC (Bailo et al. 2018) is the standard 2D spread baseline t
 ## Addendum 2026-12-09 (engineer, dispatch 2026-12-09T13:15 SUB4), written before any N19 row exists
 - Check: this file entered git in b21a8c0c (7 Dec 15:07) and is unchanged since; results/runs has no ssc / n15_random rows -> rule fixed without outcome data. The SSC KILL (<= 210 flat fails) above is not edited.
 - Extra read rule (wording only, no new test): if |ssc - dpp0.5| <= 26 flat fails of 1813 (1.44 pt, the DEV 10 % guard of the 9 Dec power note), the paper claim is worded "spreading" (any 2D/3D spread), not "DPP". Applies together with, never instead of, the KILL.
+
+## Addendum 2 2026-12-20 (engineer, dispatch 2026-12-20T13:15 SUB4, T75 step 2), written before any N19 row exists
+- Check: results/runs still has no ssc / n15_random board rows (`ls results/runs | grep -E 'ssc|n15_random'` empty); the rules above are unedited.
+- What counts AGAINST the incumbent (dpp0.5, 192 of 1813 flat), fixed now so a surprise is named before the read:
+  1. ssc <= 210 flat fails (existing KILL): no "beats 2D ANMS" sentence.
+  2. ssc < 192 with paired CI (ssc - dpp0.5) entirely < 0 and Holm flight sign p < 0.05: a default-parameter 2D baseline beats the incumbent -> SUB4 flags the paper claim as void at K100 and dispatch reopens MAIN with ssc as the gate candidate (DEV gate first, never straight to held-out).
+  3. n15_random <= 210 flat fails: score-blind random spread ties the incumbent -> "spread, not DPP or score" wording is forced (stronger than the 26-fail rule) and SUB3's rep5 line is reported against random too.
+- Expected (for the record, not a rule): ssc loses (only SSC number: ssc_smoke1 19.424 % DEV flat vs dpp0.5 14.42 %).
+- Cost updated from the 19 Dec laptop timing (hospital/P041 K100 lg, 530 rows: ssc 74 s, n15_random 49 s vs dpp0.5 69 s, scaled from the 2.76 GPU-h dpp0.5 card): ssc 2.96 + random 1.96 = 4.9 GPU-h [P], night 2 with T80 item B.
