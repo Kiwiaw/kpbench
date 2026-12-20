@@ -1,0 +1,10 @@
+{
+ "created": "2026-12-20",
+ "rule": "quartiles of n_inl over pooled flat rows of dpp0.5/cube0.5/grid/sd K100 same lg; bin i = n_inl in (edge[i-1], edge[i]]; None -> 0",
+ "edges": [
+  28.0,
+  49.0,
+  66.0
+ ],
+ "n_pool": 7252
+}
