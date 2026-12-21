@@ -8,4 +8,17 @@ Screening only: MICRO = 393 flat queries (oldtown/P001 + hospital/P041), laptop 
 - Otherwise: kill not met, the Euler items A/B (held) stay the real test.
 
 ## Result
-(filled after the run)
+**Kill NOT met.** At 5 % depth noise dpp0.5 keeps its repeatability lead over the depth-free pickers and stays below grid's fail count. Fail count rises with noise (+7 frames at 5 %, +9 at 10 %).
+
+| arm (MICRO, 393 flat, K100, lg) | flat fails of 393 | flat fail % | rep5 |
+|---|---|---|---|
+| dpp0.5 (r 0) | 90 | 22.90 | 0.3590 |
+| nz0.02+dpp0.5 | 92 | 23.41 | 0.3619 |
+| nz0.05+dpp0.5 | 97 | 24.68 | 0.3638 |
+| nz0.1+dpp0.5 | 99 | 25.19 | 0.3646 |
+| dpp2d120a1 (pixel DPP) | 109 | 27.74 | 0.2927 |
+| grid | 115 | 29.26 | 0.3031 |
+
+- Kill check at r 0.05: rep5 0.3638 > 0.2927 (dpp2d) and fails 97 < 115 (grid) -> both arms of the kill fail to trigger.
+- Reading: noise costs fail (about half of the 25-frame lead over grid at r 0.10 is kept: 99 vs 115) but not repeatability (rep5 even +0.006, noise only perturbs which strong point wins a cell). Agrees with the da2s arm of 20 Dec (23.155 %, rep5 0.3508, aligned rel. error 0.10-0.24).
+- 2 flights, rows in results/eval/micro (raco_nz*_K100_lg.json.gz); the real test stays the held Euler items A/B (1813 flat frames).
