@@ -1,0 +1,80 @@
+{
+ "n_all": 18571,
+ "n_flat": 1813,
+ "flights": 31,
+ "flights_with_flat": 27,
+ "marginal_flat": {
+  "dpp0.5": 192,
+  "cube0.5": 227,
+  "grid": 247,
+  "sd": 295
+ },
+ "marginal_all": {
+  "dpp0.5": 257,
+  "cube0.5": 317,
+  "grid": 331,
+  "sd": 441
+ },
+ "oracle": {
+  "all4": 150,
+  "dpp&cube0.5": 164,
+  "dpp&grid": 172,
+  "dpp&sd": 174
+ },
+ "rescuable": {
+  "total": 42,
+  "top4": [
+   [
+    "hospital/P041",
+    11
+   ],
+   [
+    "oldtown/P001",
+    9
+   ],
+   [
+    "oldtown/P007",
+    9
+   ],
+   [
+    "hospital/P043",
+    4
+   ]
+  ],
+  "top4_sum": 33,
+  "flights_at_0": 22,
+  "flights_at_0_with_flat": 18,
+  "in_micro": 20
+ },
+ "pair": {
+  "flat": 188,
+  "all": 254,
+  "flat_no_micro": 105
+ },
+ "four": {
+  "flat": 220,
+  "all": 282,
+  "flat_no_micro": 129
+ },
+ "dpp_flat_no_micro": 103,
+ "grid_minus_dpp": {
+  "all": {
+   "n": 1813,
+   "diff": [
+    3.03,
+    1.45,
+    4.81
+   ]
+  },
+  "leave4": {
+   "n": 1112,
+   "grid": 72,
+   "dpp": 52,
+   "diff": [
+    1.8,
+    0.29,
+    3.9
+   ]
+  }
+ }
+}

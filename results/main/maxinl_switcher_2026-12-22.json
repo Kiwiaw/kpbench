@@ -1,0 +1,178 @@
+{
+ "n_all": 18571,
+ "n_flat": 1813,
+ "posed_rows_without_n_inl": {
+  "dpp0.5": 0,
+  "cube0.5": 0,
+  "grid": 0,
+  "sd": 0
+ },
+ "arms": {
+  "dpp0.5": {
+   "flat": 192,
+   "all": 257,
+   "flat_no_micro": 103,
+   "flights_bwt": [
+    0,
+    0,
+    27
+   ],
+   "flat_diff": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "all_diff": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "cube0.5": {
+   "flat": 227,
+   "all": 317,
+   "flat_no_micro": 133,
+   "flights_bwt": [
+    2,
+    10,
+    15
+   ],
+   "flat_diff": [
+    1.93,
+    0.65,
+    3.44
+   ],
+   "all_diff": [
+    0.32,
+    0.16,
+    0.5
+   ]
+  },
+  "grid": {
+   "flat": 247,
+   "all": 331,
+   "flat_no_micro": 138,
+   "flights_bwt": [
+    3,
+    11,
+    13
+   ],
+   "flat_diff": [
+    3.03,
+    1.4,
+    4.74
+   ],
+   "all_diff": [
+    0.4,
+    0.21,
+    0.61
+   ]
+  },
+  "sd": {
+   "flat": 295,
+   "all": 441,
+   "flat_no_micro": 168,
+   "flights_bwt": [
+    3,
+    11,
+    13
+   ],
+   "flat_diff": [
+    5.68,
+    3.53,
+    8.09
+   ],
+   "all_diff": [
+    0.99,
+    0.71,
+    1.32
+   ]
+  },
+  "pair": {
+   "flat": 188,
+   "all": 254,
+   "flat_no_micro": 105,
+   "flights_bwt": [
+    3,
+    2,
+    22
+   ],
+   "flat_diff": [
+    -0.22,
+    -0.61,
+    0.11
+   ],
+   "all_diff": [
+    -0.02,
+    -0.07,
+    0.04
+   ]
+  },
+  "four": {
+   "flat": 220,
+   "all": 282,
+   "flat_no_micro": 129,
+   "flights_bwt": [
+    4,
+    6,
+    17
+   ],
+   "flat_diff": [
+    1.54,
+    0.33,
+    2.93
+   ],
+   "all_diff": [
+    0.13,
+    0.0,
+    0.3
+   ]
+  }
+ },
+ "grid_minus_dpp": {
+  "31": {
+   "n": 1813,
+   "grid": 247,
+   "dpp": 192,
+   "diff": [
+    3.03,
+    1.4,
+    4.74
+   ],
+   "diff_10k": [
+    3.03,
+    1.43,
+    4.78
+   ],
+   "flights": 27,
+   "grid_better_worse_tied": [
+    3,
+    11,
+    13
+   ],
+   "sign_p_dpp_better": 0.0287
+  },
+  "27": {
+   "n": 1112,
+   "grid": 72,
+   "dpp": 52,
+   "diff": [
+    1.8,
+    0.33,
+    3.65
+   ],
+   "diff_10k": [
+    1.8,
+    0.29,
+    3.9
+   ],
+   "flights": 23,
+   "grid_better_worse_tied": [
+    3,
+    7,
+    13
+   ],
+   "sign_p_dpp_better": 0.1719
+  }
+ }
+}

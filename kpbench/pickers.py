@@ -37,8 +37,9 @@ Names:
   dppmr<c>a<alpha>b<beta>t<tau> dppm's per-frame sigma = c x median depth + dppr's past-frame track bonus r^beta
   dpps<n>[q|l|e] dpp0.5 with a per-depth-slice cap ceil(K/n) (T12, docs/t12_dpps.md): q quantile, l log, e equal-width slices
   dppl<c>[a<alpha>] dpp with a per-point scale l_i = c x z_i (Gibbs kernel): spread measured relative to depth (~ angle c rad)
-  nz<r>+<picker>  <picker> fed noisy depth z (1 + r e), e ~ N(0,1) fixed per (flight, frame) (T80, results/sub3/noisy_depth_prereg_2026-12-11.md);
-               only the picker sees it; nz0+<picker> = <picker> exactly
+  nz<r>[f|b][s<seed>]+<picker>  <picker> fed noisy depth z (1 + r e), e ~ N(0,1) fixed per (flight, frame) (T80, results/sub3/noisy_depth_prereg_2026-12-11.md);
+               only the picker sees it; nz0+<picker> = <picker> exactly. f = smooth field over the image, b = one e per frame (scale bias),
+               s<seed> = another draw (default 0 = the 13 Dec draw)
 A picker returns candidate indices (at most K; fewer only when the frame has too few candidates).
 To add a picker: write a function (u, v, s, z, K) -> indices and register it in PICKERS or in parse().
 """
@@ -554,11 +555,12 @@ def pick_n15_rspread(size=0.5):
     return f
 
 
-def pick_nz(r, inner):
+def pick_nz(r, inner, kind='', seed=0):
     """T80 noisy depth: inner picker sees z' = z (1 + r e), clipped to [0.01 z, just below DEPTH_MAX]; no-depth candidates
     (z >= DEPTH_MAX) stay no-depth. e ~ N(0, 1) per candidate, seed [0, crc32('<flight id>/<frame>')], same draw as
     tools/noisy_depth_smoke.py. Needs ctx=(Flight, Cands, frame) for the seed only (marked needs_past, so evaluate allows it);
-    ctx is passed on to inner if it needs it."""
+    ctx is passed on to inner if it needs it. kind 'f': e(u, v) = sqrt(2 / 4) sum of 4 cosine waves (amplitude N(0, 1), frequency
+    uniform in +-1.5 cycles per 640 x 480 image, random phase), unit variance at every pixel; kind 'b': one e for the whole frame."""
     import zlib
     top = np.nextafter(DEPTH_MAX, 0)
     def f(u, v, s, z, K, ctx=None, de=None):
@@ -567,7 +569,14 @@ def pick_nz(r, inner):
         if getattr(inner, 'needs_desc', False): kw['de'] = de
         if r > 0:
             F, _, q = ctx
-            e = np.random.default_rng([0, zlib.crc32(('%s/%d' % (F.id, q)).encode())]).standard_normal(len(z))
+            rng = np.random.default_rng([seed, zlib.crc32(('%s/%d' % (F.id, q)).encode())])
+            if kind == 'f':
+                a = rng.standard_normal(4); fx, fy = rng.uniform(-1.5, 1.5, (2, 4)); ph = rng.uniform(0, 2 * np.pi, 4)
+                e = np.sqrt(0.5) * (a * np.cos(2 * np.pi * (np.outer(u / 640.0, fx) + np.outer(v / 480.0, fy)) + ph)).sum(1)
+            elif kind == 'b':
+                e = np.full(len(z), rng.standard_normal())
+            else:
+                e = rng.standard_normal(len(z))
             z = np.where(z < DEPTH_MAX, np.clip(z * (1 + r * e), 0.01 * z, top), z)
         return inner(u, v, s, z, K, **kw)
     f.needs_past = True                     # reads only ctx's flight id and frame index (no pose, no other frame): not an oracle
@@ -906,9 +915,9 @@ def parse(name):
     if re.fullmatch(r'evo_[A-Za-z0-9_]+', name):                       # code-search result: kpbench/evolved/<name>.py
         import importlib
         return importlib.import_module('kpbench.evolved.' + name).pick
-    m = re.fullmatch(r'nz([0-9.]+)\+(.+)', name)
+    m = re.fullmatch(r'nz([0-9.]+)([fb]?)(?:s([0-9]+))?\+(.+)', name)
     if m:
-        return pick_nz(float(m.group(1)), parse(m.group(2)))
+        return pick_nz(float(m.group(1)), parse(m.group(4)), m.group(2), int(m.group(3) or 0))
     m = re.fullmatch(r'ed([a-z0-9]+)\+(.+)', name)
     if m:                                                              # T80 item B: predicted depth (kpbench.estdepth)
         from .estdepth import pick_ed

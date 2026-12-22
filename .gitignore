@@ -9,3 +9,4 @@ docs/dev/out/
 *.pdf
 reports/
 cache_hypersim/
+results/sub1/cand14_rows/
