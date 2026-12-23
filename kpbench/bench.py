@@ -29,6 +29,7 @@ from .pickers import parse as parse_picker
 
 REP_LAGS = (1, 5, 10)
 COLS = ['flight', 'q', 'err_cm', 'rot_deg', 'n_sel', 'n_match', 'n_inl', 'rep1', 'rep5', 'rep10']
+PNP_SEED = int(os.environ.get('KPBENCH_PNP_SEED', 0))   # OpenCV RNG seed of the PnP RANSAC, set per query (kpbench.run --seed; 0 = every stored run)
 
 
 def match_mutual(dA, dB):
@@ -112,7 +113,7 @@ def pnp(obj, img, Rq, tq, full=False, solver='ap3p'):
         return none
     obj = np.ascontiguousarray(obj.reshape(-1, 1, 3), dtype=np.float64); img = np.ascontiguousarray(img.reshape(-1, 1, 2), dtype=np.float64)
     try:
-        cv2.setRNGSeed(0)
+        cv2.setRNGSeed(PNP_SEED)
         ok, rvec, tvec, inl = cv2.solvePnPRansac(obj, img, KMAT, None, reprojectionError=3.0, iterationsCount=2000,
                                                  confidence=0.9999, flags=cv2.SOLVEPNP_AP3P)
         if solver == 'ippe':

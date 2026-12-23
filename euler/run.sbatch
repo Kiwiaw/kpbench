@@ -17,5 +17,6 @@ F=$(sed -n "$((SLURM_ARRAY_TASK_ID+1))p" euler/flights.txt)
 : "${MATCHER:=nn}"
 for r in $RUNS; do
   IFS=: read det picker K map tag <<< "$r"
-  python -m kpbench.run --det $det --picker $picker --K $K --map $map --matcher $MATCHER --flights $F ${PICKS:+--save-picks} ${INLIERS:+--save-inliers} ${FORCE:+--force} ${tag:+--tag $tag}
+  seed=; case "$tag" in s[1-9]|s[1-9][0-9]) seed="--seed ${tag#s}";; esac    # tag s<k> = PnP seed k (kpbench.run --seed)
+  python -m kpbench.run --det $det --picker $picker --K $K --map $map --matcher $MATCHER --flights $F ${PICKS:+--save-picks} ${INLIERS:+--save-inliers} ${FORCE:+--force} ${tag:+--tag $tag} $seed
 done

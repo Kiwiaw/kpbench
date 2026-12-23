@@ -5,7 +5,8 @@
 Run id = <det>_<picker>_K<K>_<map>_<matcher>[_<tag>]  (matcher nn | lg; --solver ippe appends -ippe to the tag, so it never shares files with the AP3P run). Output per flight: results/runs/<run_id>/<flight_slug>.json.gz
 with {"rows": [...], "picks": {...}, "onplane": {q: [on-plane share of the picks, picks with depth, plane share of the fit set]}}
 (R20, bench.onplane; with --save-picks a 4th entry holds the per-pick labels) and results/runs/<run_id>/meta.json (config, date, git commit).
-Flights already done are skipped unless --force. Export (kpbench.export) merges flights for the page.
+--seed k (default 0 = every stored run): OpenCV RNG seed of the PnP RANSAC; k > 0 sets the tag to s<k> (or appends -s<k>), so a seeded run
+never shares files with the seed-0 run. Flights already done are skipped unless --force. Export (kpbench.export) merges flights for the page.
 """
 import re
 import os, sys, json, gzip, time, subprocess, datetime
@@ -69,14 +70,20 @@ def main(argv=None):
     ap.add_argument('--workers', type=int, default=0); ap.add_argument('--notes', default='')
     ap.add_argument('--matcher', default='nn', choices=['nn', 'lg'], help='nn = mutual nearest neighbour, lg = LightGlue')
     ap.add_argument('--solver', default='ap3p', choices=['ap3p', 'ippe'], help='ippe = AP3P + planar hypothesis (R19)')
+    ap.add_argument('--seed', type=int, default=0, help='PnP RANSAC seed (bench.PNP_SEED); k > 0 -> tag s<k>')
     a = ap.parse_args(argv)
+    if a.seed:                                       # env for spawned workers, module value for this process and forked workers
+        from . import bench
+        os.environ['KPBENCH_PNP_SEED'] = str(a.seed); bench.PNP_SEED = a.seed
+        if not re.search(r'(^|-)s%d$' % a.seed, a.tag):
+            a.tag = (a.tag + '-' if a.tag else '') + 's%d' % a.seed
     if a.solver != 'ap3p':
         a.tag = (a.tag + '-' if a.tag else '') + a.solver
     assert a.map in ('same', 'dense') or re.fullmatch(r'ret[0-9]+', a.map), 'map must be same, dense or ret<k>'
     rid = run_id(a.det, a.picker, a.K, a.map, a.tag, a.matcher); out = os.path.join(RESULTS, 'runs', rid); os.makedirs(out, exist_ok=True)
     meta_fn = os.path.join(out, 'meta.json')
     meta = json.load(open(meta_fn)) if os.path.isfile(meta_fn) else {}
-    meta.update(id=rid, det=a.det, picker=a.picker, K=a.K, map=a.map, matcher=a.matcher, tag=a.tag, cols=COLS, solver=a.solver,
+    meta.update(id=rid, det=a.det, picker=a.picker, K=a.K, map=a.map, matcher=a.matcher, tag=a.tag, cols=COLS, solver=a.solver, seed=a.seed,
                 protocol='C23: keyframes every %d, %s, %s, PnP AP3P-RANSAC%s 3 px 2000 it >= 6 inliers + LM refinement, camera-centre error' % (
                     KF, 'map = top-%s keyframes by VLAD retrieval over the whole flight' % a.map[3:] if a.map.startswith('ret') else 'map = keyframes within +-%d frames' % WIN,
                     'LightGlue per keyframe' if a.matcher == 'lg' else 'mutual NN', ' + IPPE planar hypothesis' if a.solver == 'ippe' else ''),

@@ -55,7 +55,7 @@ def auroc(s, ok):
 def load(res, rids, K, micro):
     lab = {}; T = []
     keep = json.load(open(os.path.join(REPO, 'splits.json')))['micro'] if micro else None
-    cov = dict(n_flat=0, no_pose=0, no_field=0, lt4=0, per_run={})
+    cov = dict(n_flat=0, no_pose=0, no_field=0, lt4=0, p_le0=0, per_run={})
     for rid in rids:
         cr = cov['per_run'][rid] = dict(n_flat=0, no_pose=0)
         d = os.path.join(res, 'runs', rid)
@@ -81,6 +81,8 @@ def load(res, rids, K, micro):
                 P = np.array([pk[i] for i in ok], float); z = np.array([op[4][i] for i in ok], float)
                 X = np.stack([(P[:, 0] - CX) * z / FX, (P[:, 1] - CY) * z / FY, z], 1)
                 ev = schur(X); fail = r[2] > 25 or r[3] > 2
+                if not ev[0] > 0:                          # 23 Dec addendum: P <= 0 (or not finite) has no log(P): dropped and counted
+                    cov['p_le0'] += 1; continue
                 T.append((rid, fl, not fail, r[8], len(op[5]), ev[0], ev[0] / len(op[5]), ev[0] / ev[-1], q))
     return T, cov
 
