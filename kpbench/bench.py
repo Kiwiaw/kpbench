@@ -29,7 +29,7 @@ from .pickers import parse as parse_picker
 
 REP_LAGS = (1, 5, 10)
 COLS = ['flight', 'q', 'err_cm', 'rot_deg', 'n_sel', 'n_match', 'n_inl', 'rep1', 'rep5', 'rep10']
-PNP_SEED = int(os.environ.get('KPBENCH_PNP_SEED', 0))   # OpenCV RNG seed of the PnP RANSAC, set per query (kpbench.run --seed; 0 = every stored run)
+PNP_SEED = int(os.environ.get('KPBENCH_PNP_SEED', 0))   # PnP RANSAC seed (kpbench.run --seed; 0 = every stored run): k > 0 shuffles the correspondences, see pnp
 
 
 def match_mutual(dA, dB):
@@ -112,6 +112,9 @@ def pnp(obj, img, Rq, tq, full=False, solver='ap3p'):
     if len(obj) < 6:
         return none
     obj = np.ascontiguousarray(obj.reshape(-1, 1, 3), dtype=np.float64); img = np.ascontiguousarray(img.reshape(-1, 1, 2), dtype=np.float64)
+    perm = None
+    if PNP_SEED:                                      # solvePnPRansac samples from a fixed internal RNG that cv2.setRNGSeed does not reach
+        perm = np.random.default_rng(PNP_SEED).permutation(len(obj)); obj, img = obj[perm], img[perm]   # (checked 23 Dec): a seed = an order
     try:
         cv2.setRNGSeed(PNP_SEED)
         ok, rvec, tvec, inl = cv2.solvePnPRansac(obj, img, KMAT, None, reprojectionError=3.0, iterationsCount=2000,
@@ -126,6 +129,8 @@ def pnp(obj, img, Rq, tq, full=False, solver='ap3p'):
         rvec, tvec = cv2.solvePnPRefineLM(obj[inl], img[inl], KMAT, None, rvec, tvec)
     except cv2.error:
         return none
+    if perm is not None:
+        inl = perm[inl]                               # inlier indices back in the caller's order
     R, _ = cv2.Rodrigues(rvec); R_gt = Rq.T
     rot = float(np.degrees(np.arccos(np.clip((np.trace(R.T @ R_gt) - 1) / 2, -1, 1))))
     c_est = -R.T @ tvec.ravel()                       # estimated camera centre in the world frame

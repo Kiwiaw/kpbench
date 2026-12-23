@@ -14,3 +14,18 @@ no raw-P variant.**
 - Nothing may change after the fetch: the scorer file hash at the first read must equal the hash recorded below, or the read is void.
 
 KILL (dispatch): with log(P) the count-only null passes any predictor, or the planted effect fails -> scorer bug, the read stays blocked.
+
+## Done after the addendum commit (458f49bb), no real predictor value, AUROC or contrast looked at
+- Scorer hash recorded: tools/sub1_cand14_score.py git blob 0b7d7790d6ea2f45a747b541b6275b42ba0cf66f (commit 458f49bb),
+  sha256 of the working file 489b2494bb1cb208f1fd5a7713a1a8f4a4447b76ac4b8751723adf0270af0d51. The read is void if the blob differs.
+- Self-test rerun unchanged (`--selftest`, 3 x 5580 synthetic rows): **PASS**. Planted effect passes rules 1-5 for P1, P2, P3; pure null passes no
+  rule; count-only null passes no predictor (rule 5 alone passes for P1, rules 1-4 reject it). Same as 22 Dec; kill not met.
+- Schema smoke of the held item's exact command (`kpbench.run ... --save-picks --save-inliers --tag inl`, dpp0.5 / grid / sd, hospital/P041, K100,
+  LightGlue, scratch results folder, nothing written to results/runs): run ids raco_<arm>_K100_same_lg_inl = the 3 K100 ids of euler/fetch_cand14.sh;
+  file keys device / flight / onplane / picks / rows; 530 rows and 530 pick lists per arm; on the first 5 frames every onplane entry has 6 fields,
+  100 picks of 2 numbers, 100 pick depths, field 6 a list of inlier indices or null (no pose); meta has_picks and has_inliers true.
+  Scorer `--smoke --micro` on these rows: 459 flat, 39 no pose (dpp0.5 5, grid 13, sd 21 of 153), 0 missing fields, 0 with < 4 inliers,
+  0 with P <= 0, 420 scored; rules 1-4 computed on real row pairs for the first time (18 cells, all boolean; values not printed);
+  all / bin 1 / bin 2 sets finite. Size 1.2 MB for 3 arms x 1 flight.
+- Cost: K100 leg 8.3 GPU-h (held Qx-sub1-cand14-k100), K400 leg 20.7 GPU-h [P] = 6.9 per arm x 3 (held Qx-sub1-cand14-k400, sized 20 Dec); 29.0 together.
+- MegaDepth: "save per-pair inlier counts and inlier points" is in the new held control item (keypoint-gap-agent queue/_held/Qx-md1500-sd-control.json).

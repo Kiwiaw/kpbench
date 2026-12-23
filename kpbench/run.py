@@ -5,7 +5,7 @@
 Run id = <det>_<picker>_K<K>_<map>_<matcher>[_<tag>]  (matcher nn | lg; --solver ippe appends -ippe to the tag, so it never shares files with the AP3P run). Output per flight: results/runs/<run_id>/<flight_slug>.json.gz
 with {"rows": [...], "picks": {...}, "onplane": {q: [on-plane share of the picks, picks with depth, plane share of the fit set]}}
 (R20, bench.onplane; with --save-picks a 4th entry holds the per-pick labels) and results/runs/<run_id>/meta.json (config, date, git commit).
---seed k (default 0 = every stored run): OpenCV RNG seed of the PnP RANSAC; k > 0 sets the tag to s<k> (or appends -s<k>), so a seeded run
+--seed k (default 0 = every stored run): PnP RANSAC seed = order of the correspondences (cv2.setRNGSeed does not reach solvePnPRansac); k > 0 sets the tag to s<k> (or appends -s<k>), so a seeded run
 never shares files with the seed-0 run. Flights already done are skipped unless --force. Export (kpbench.export) merges flights for the page.
 """
 import re
