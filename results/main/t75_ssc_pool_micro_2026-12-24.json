@@ -20,5 +20,47 @@
    "ssc1p2000": 0.9119
   },
   "P": 200
- }
+ },
+ "runs": [
+  {
+   "picker": "ssc1p200",
+   "split": "micro",
+   "K": 100,
+   "det": "raco",
+   "matcher": "lg",
+   "n": 393,
+   "n_flat": 393,
+   "fail_flat": 34.097,
+   "fail_all": 34.097,
+   "rep5": 0.2795,
+   "secs": 126.2,
+   "onplane_all": 0.9232,
+   "onplane_flat": 0.9232,
+   "saved": "results\\eval\\micro\\raco_ssc1p200_K100_lg.json.gz",
+   "fails_flat": 134,
+   "frames": 479,
+   "mean_rank": 84.4,
+   "hull": 0.7298
+  },
+  {
+   "picker": "ssc1p2000",
+   "split": "micro",
+   "K": 100,
+   "det": "raco",
+   "matcher": "lg",
+   "n": 393,
+   "n_flat": 393,
+   "fail_flat": 30.28,
+   "fail_all": 30.28,
+   "rep5": 0.19,
+   "secs": 171.8,
+   "onplane_all": 0.8842,
+   "onplane_flat": 0.8842,
+   "saved": "results\\eval\\micro\\raco_ssc1p2000_K100_lg.json.gz",
+   "fails_flat": 119,
+   "frames": 479,
+   "mean_rank": 518.1,
+   "hull": 0.902
+  }
+ ]
 }
