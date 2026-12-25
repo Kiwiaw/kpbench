@@ -65,7 +65,7 @@ def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument('--det', required=True); ap.add_argument('--picker', required=True); ap.add_argument('--K', type=int, required=True)
-    ap.add_argument('--map', default='same', help='same | dense | ret<k> (database = all keyframes, top-k by VLAD retrieval)'); ap.add_argument('--flights', default='all')
+    ap.add_argument('--map', default='same', help='same | dense | ret<k> (database = all keyframes, top-k by VLAD retrieval) | past<k> (the k newest keyframes before the query)'); ap.add_argument('--flights', default='all')
     ap.add_argument('--tag', default=''); ap.add_argument('--save-picks', action='store_true'); ap.add_argument('--save-inliers', action='store_true', help='with --save-picks: PnP inliers as pick indices (T59)'); ap.add_argument('--force', action='store_true')
     ap.add_argument('--workers', type=int, default=0); ap.add_argument('--notes', default='')
     ap.add_argument('--matcher', default='nn', choices=['nn', 'lg'], help='nn = mutual nearest neighbour, lg = LightGlue')
@@ -79,7 +79,7 @@ def main(argv=None):
             a.tag = (a.tag + '-' if a.tag else '') + 's%d' % a.seed
     if a.solver != 'ap3p':
         a.tag = (a.tag + '-' if a.tag else '') + a.solver
-    assert a.map in ('same', 'dense') or re.fullmatch(r'ret[0-9]+', a.map), 'map must be same, dense or ret<k>'
+    assert a.map in ('same', 'dense') or re.fullmatch(r'(ret|past)[0-9]+', a.map), 'map must be same, dense, ret<k> or past<k>'
     rid = run_id(a.det, a.picker, a.K, a.map, a.tag, a.matcher); out = os.path.join(RESULTS, 'runs', rid); os.makedirs(out, exist_ok=True)
     meta_fn = os.path.join(out, 'meta.json')
     meta = json.load(open(meta_fn)) if os.path.isfile(meta_fn) else {}

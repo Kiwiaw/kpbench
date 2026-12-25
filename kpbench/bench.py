@@ -160,7 +160,11 @@ def vlad(desc, cb):
 
 
 def retrieval(C, F, mapmode):
-    """mapmode 'ret<k>' -> function q -> top-k keyframes by VLAD similarity; otherwise F.near (temporal window)"""
+    """mapmode 'ret<k>' -> function q -> top-k keyframes by VLAD similarity; 'past<k>' -> the k newest past keyframes; otherwise F.near (temporal window)"""
+    p = re.fullmatch(r'past([0-9]+)', mapmode)
+    if p:                                           # past<k>: the k newest keyframes before the query (kpbench.mapmodes)
+        from .mapmodes import past_near
+        return past_near(F, int(p.group(1)))
     m = re.fullmatch(r'ret([0-9]+)', mapmode)
     if not m:
         return F.near
