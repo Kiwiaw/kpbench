@@ -1,6 +1,6 @@
 """Score one picker on a frozen split (splits.json) under the kpbench protocol, with the search rules enforced.
 
-  python -m kpbench.evaluate --picker cube0.5 [--split micro|dev_flat|dev|fresh] [--matcher lg] [--solver ap3p|ippe] [--save] [--metrics]
+  python -m kpbench.evaluate --picker cube0.5 [--split micro|dev_flat|dev|fresh] [--matcher lg] [--solver ap3p|ippe] [--map same|past4|ret10] [--save] [--metrics]
 
 evaluate(picker) is the scoring function for code search (ShinkaEvolve / OpenEvolve) and tuning (Optuna).
 picker = a name for kpbench.pickers.parse or a function f(u, v, s, z, K) -> indices into the candidates.
@@ -24,6 +24,7 @@ from .bench import match_lightglue, match_mutual, pnp, repeat, onplane, COLS
 from .splits import load as load_splits, FLAT
 from .stats import fail_flags
 from .metrics import query_metrics, MCOLS
+from .mapmodes import near_fn, needs_all
 
 EVAL_DIR = os.path.join(REPO, 'results', 'eval')
 
@@ -69,24 +70,29 @@ def query_sets(split):
     raise ValueError(split)
 
 
-def eval_flight(fid, qs, pk, K, det, matcher, allow_oracle, metrics=False, solver='ap3p'):
+def eval_flight(fid, qs, pk, K, det, matcher, allow_oracle, metrics=False, solver='ap3p', mapmode='same', map_depth=None):
+    """map_depth (T80 honest-fill arms): f(F, k, u, v, z) -> depth used ONLY for the map points of keyframe k (>= DEPTH_MAX = no map
+    point); None = true depth, rows unchanged. The picker, the query side and repeatability never see it."""
     F = Flight(fid); C = Cands(F.slug, det)
     if C.N != F.N:
         raise RuntimeError('%s: cache has %d frames, flight has %d' % (fid, C.N, F.N))
     lab = json.load(open(os.path.join(REPO, 'results', 'labels', F.slug + '.json')))
     qs = F.queries if qs is None else qs
-    need = sorted(set(qs) | {k for q in qs for k in F.near(q)})
+    near_of = near_fn(F, C, mapmode); near_q = {q: near_of(q) for q in qs}      # same | past<k> | ret<k> (kpbench.mapmodes)
+    need = sorted(set(qs) | {k for q in qs for k in near_q[q]} | (set(F.keyframes) if needs_all(mapmode) else set()))
     sel, MAP = {}, {}
     for f in need:
         u, v, s, z, de = C.frame(f)
         sel[f] = checked_pick(pk, u, v, s, z, de, K, (F, C, f), allow_oracle)
     for k in need:
         if k % 10 == 0:
-            u, v, s, z, de = C.frame(k); i = sel[k]; i = i[z[i] < DEPTH_MAX]; Rk, tk = F.cam_pose(k)
+            u, v, s, z, de = C.frame(k); i = sel[k]; Rk, tk = F.cam_pose(k)
+            if map_depth is not None: z = map_depth(F, k, u, v, z)
+            i = i[z[i] < DEPTH_MAX]
             MAP[k] = (to3d(u[i], v[i], z[i]) @ Rk.T + tk, de[i], np.stack([u[i], v[i]], 1))
     rows, flat, trees, plane = [], [], {}, {}
     for q in qs:
-        near = F.near(q); Rq, tq = F.cam_pose(q); u, v, s, z, de = C.frame(q); i = sel[q]
+        near = near_q[q]; Rq, tq = F.cam_pose(q); u, v, s, z, de = C.frame(q); i = sel[q]
         if matcher == 'lg':
             mq, pairs = match_lightglue(np.stack([u[i], v[i]], 1), de[i], [(MAP[k][2], MAP[k][1]) for k in near])
             obj = np.array([MAP[near[ki]][0][pi] for ki, pi in pairs]).reshape(-1, 3)
@@ -105,23 +111,23 @@ def eval_flight(fid, qs, pk, K, det, matcher, allow_oracle, metrics=False, solve
     return rows, flat, plane
 
 
-def evaluate(picker, split='micro', K=100, det='raco', matcher='lg', allow_oracle=False, save=False, name=None, metrics=False, solver='ap3p'):
+def evaluate(picker, split='micro', K=100, det='raco', matcher='lg', allow_oracle=False, save=False, name=None, metrics=False, solver='ap3p', mapmode='same', map_depth=None):
     pk = parse_picker(picker) if isinstance(picker, str) else picker
     t0 = time.time(); rows, flat, plane = [], [], {}
     for fid, qs in query_sets(split).items():
-        r, fl, pl = eval_flight(fid, qs, pk, K, det, matcher, allow_oracle, metrics, solver); rows += r; flat += fl; plane[fid] = pl
+        r, fl, pl = eval_flight(fid, qs, pk, K, det, matcher, allow_oracle, metrics, solver, mapmode, map_depth); rows += r; flat += fl; plane[fid] = pl
     fails = fail_flags(rows); flat = np.array(flat, bool)
     rep5 = [r[COLS.index('rep5')] for r in rows if r[COLS.index('rep5')] is not None]
     op = np.array([(plane[r[0]][str(r[1])][0] or np.nan) if plane[r[0]][str(r[1])][0] is not None else np.nan for r in rows], float)
     out = dict(picker=name or (picker if isinstance(picker, str) else getattr(picker, '__name__', 'fn')), split=split, K=K,
-               det=det, matcher=matcher, n=len(rows), n_flat=int(flat.sum()),
+               det=det, matcher=matcher, map=mapmode, n=len(rows), n_flat=int(flat.sum()),
                fail_flat=round(100 * fails[flat].mean(), 3) if flat.any() else None, fail_all=round(100 * fails.mean(), 3),
                rep5=round(float(np.mean(rep5)), 4) if rep5 else None, secs=round(time.time() - t0, 1),
                onplane_all=round(float(np.nanmean(op)), 4) if np.isfinite(op).any() else None,
                onplane_flat=round(float(np.nanmean(op[flat])), 4) if flat.any() and np.isfinite(op[flat]).any() else None)
     if save:
         d = os.path.join(EVAL_DIR, split); os.makedirs(d, exist_ok=True)
-        fn = os.path.join(d, '%s_%s_K%d_%s%s.json.gz' % (det, out['picker'], K, matcher, '_m' if metrics else ''))
+        fn = os.path.join(d, '%s_%s_K%d_%s%s%s.json.gz' % (det, out['picker'], K, matcher, '' if mapmode == 'same' else '_' + mapmode, '_m' if metrics else ''))
         json.dump(dict(summary=out, cols=COLS + (MCOLS if metrics else []), rows=rows, flat=flat.tolist(), onplane=plane), gzip.open(fn, 'wt'))
         out['saved'] = os.path.relpath(fn, REPO)
     return out, rows, flat
@@ -134,8 +140,9 @@ def main(argv=None):
     ap.add_argument('--K', type=int, default=100); ap.add_argument('--det', default='raco')
     ap.add_argument('--matcher', default='lg', choices=['lg', 'nn']); ap.add_argument('--save', action='store_true')
     ap.add_argument('--metrics', action='store_true'); ap.add_argument('--solver', default='ap3p', choices=['ap3p', 'ippe'])
+    ap.add_argument('--map', default='same', help='same | past<k> (k newest past keyframes) | ret<k> (retrieval top k); kpbench.mapmodes')
     a = ap.parse_args(argv)
-    out, _, _ = evaluate(a.picker, a.split, a.K, a.det, a.matcher, save=a.save, metrics=a.metrics, solver=a.solver)
+    out, _, _ = evaluate(a.picker, a.split, a.K, a.det, a.matcher, save=a.save, metrics=a.metrics, solver=a.solver, mapmode=a.map)
     print(json.dumps(out))
 
 
