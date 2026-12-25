@@ -36,3 +36,37 @@ KILL:
 - `same` through the new code is off by >= 1 frame -> the mode is not used today, every held item is marked "NOT RELEASABLE, both-map rule".
 - mode not built and smoke-tested within the hour -> same marking, SUB3 / SUB4 take their no-compute fallback, build continues 26 Dec.
 - in `ret10` or `past4`, dpp0.5 is not the lowest of the three on MICRO, or grid is not below sd -> "board ordering is map-setting dependent", flagged to SUB4 before any release.
+
+## Smoke result (run 2026-12-25, after the text above; smoke, 2 flights, diff unreviewed at run time, no verdict)
+
+MICRO = 393 flat queries (oldtown/P001 240, hospital/P041 153; both among the 4 heaviest board flights), K100, LightGlue, clean worktree branch `past4-map`.
+Script `tools/past4_smoke.py`, raw `results/main/past4_smoke_2026-12-25.json`, rows `results/eval/micro/raco_<picker>_K100_lg_<mode>.json.gz`.
+
+Flat fails of 393 (fail = no pose, > 25 cm or > 2 deg):
+
+| picker | `same` (old, reference) | `ret10` (main) | `past4` (second) | rep5 (same in all three) |
+|---|---|---|---|---|
+| grid | 115 | 123 | 187 | 0.303 |
+| sd (score ranking) | 134 | 143 | 195 | 0.317 |
+| dpp0.5 | 90 | 92 | 169 | 0.359 |
+
+Code checks:
+
+| check | result |
+|---|---|
+| `--map same` through the new code = 115 / 134 / 90 | PASS, exact |
+| `past4`: queries with a keyframe at or after the query | 0 of 393 |
+| `past4`: newest keyframe = floor(q / 10) * 10 | 393 of 393 |
+| `past4`: queries with fewer than 4 keyframes (start of flight) | 16 of 393 (9 + 7) |
+| `ret10`: queries without exactly 10 distinct keyframes | 0 of 393 |
+| `ret10`: share of the old `same` keyframes that are also retrieved | 0.84 / 0.81 |
+| `ret10`: queries whose retrieved set holds a future keyframe | 386 of 393 (retrieval uses no time, by design) |
+| `kpbench.run --map past4` (bench.py hook) vs `kpbench.evaluate --map past4`, grid, hospital/P041 | 153 of 153 rows identical |
+
+Kill lines: none met. `same` reproduced; mode built and smoke-tested; in both new settings dpp0.5 is the lowest and grid is below sd.
+
+Reading (screening only):
+- `ret10` costs little here: +8 / +9 / +2 frames. `past4` is a different regime: 43-50 % of these flat queries fail (169-195 of 393), about 1.5-1.9x the old map. The map is up to 39 frames old and has no frame ahead of the camera.
+- The order holds, but the gaps change: dpp0.5 - grid is 25 / 31 / 18 frames (same / ret10 / past4), grid - sd is 19 / 20 / 8. The 8 frames in `past4` are under the 10-frame seed spread, so "grid beats score ranking" is not shown in the second setting on MICRO.
+- Time per run on the laptop: `ret10` about 2x `same` (250-279 s vs 114-136 s; every keyframe of the flight is picked and retrieved), `past4` = `same`. The re-cost of the held items is not done here.
+- Not done: no board rows in either setting (Euler), no interval, one seed.
