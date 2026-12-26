@@ -1,0 +1,83 @@
+{
+ "same": {
+  "rules": [
+   "grid",
+   "dpp0.5",
+   "cube0.5"
+  ],
+  "fails": {
+   "grid": 115,
+   "dpp0.5": 90,
+   "cube0.5": 89
+  },
+  "all_fail": 67,
+  "any_fail": 135,
+  "grid_only": 28,
+  "dpp0.5_only": 6,
+  "cube0.5_only": 9,
+  "dpp0.5_fail_grid_ok": 11,
+  "grid_fail_dpp0.5_ok": 36,
+  "per_flight_all_fail": {
+   "hospital/P041": 29,
+   "oldtown/P001": 38
+  }
+ },
+ "ret10": {
+  "rules": [
+   "grid",
+   "sd",
+   "dpp0.5",
+   "cube0.5"
+  ],
+  "fails": {
+   "grid": 123,
+   "sd": 143,
+   "dpp0.5": 92,
+   "cube0.5": 101
+  },
+  "all_fail": 70,
+  "any_fail": 168,
+  "grid_only": 4,
+  "sd_only": 24,
+  "dpp0.5_only": 3,
+  "cube0.5_only": 11,
+  "dpp0.5_fail_grid_ok": 8,
+  "grid_fail_dpp0.5_ok": 39,
+  "per_flight_all_fail": {
+   "hospital/P041": 26,
+   "oldtown/P001": 44
+  }
+ },
+ "past4": {
+  "rules": [
+   "grid",
+   "sd",
+   "dpp0.5",
+   "cube0.5"
+  ],
+  "fails": {
+   "grid": 187,
+   "sd": 195,
+   "dpp0.5": 169,
+   "cube0.5": 173
+  },
+  "all_fail": 136,
+  "any_fail": 229,
+  "grid_only": 7,
+  "sd_only": 15,
+  "dpp0.5_only": 3,
+  "cube0.5_only": 9,
+  "dpp0.5_fail_grid_ok": 17,
+  "grid_fail_dpp0.5_ok": 35,
+  "per_flight_all_fail": {
+   "hospital/P041": 65,
+   "oldtown/P001": 71
+  }
+ },
+ "past4_vs_ret10_dpp0.5": {
+  "net_extra": 77,
+  "new_fails": 83,
+  "rescued": 6,
+  "new_fails_grid_also_fails": 68
+ }
+}

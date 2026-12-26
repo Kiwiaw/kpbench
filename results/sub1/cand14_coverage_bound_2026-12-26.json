@@ -1,0 +1,98 @@
+{
+ "ret10": {
+  "grid": {
+   "rows": 393,
+   "certainly_undefined": 25,
+   "no_pose": 25,
+   "undefined_and_pose_fail": 25,
+   "undefined_and_pose_ok": 0,
+   "possibly_defined_and_pose_fail": 98,
+   "possibly_defined_and_pose_ok": 270,
+   "onplane_fields": 3,
+   "has_picks": false
+  },
+  "sd": {
+   "rows": 393,
+   "certainly_undefined": 31,
+   "no_pose": 31,
+   "undefined_and_pose_fail": 31,
+   "undefined_and_pose_ok": 0,
+   "possibly_defined_and_pose_fail": 112,
+   "possibly_defined_and_pose_ok": 250,
+   "onplane_fields": 3,
+   "has_picks": false
+  },
+  "dpp0.5": {
+   "rows": 393,
+   "certainly_undefined": 8,
+   "no_pose": 8,
+   "undefined_and_pose_fail": 8,
+   "undefined_and_pose_ok": 0,
+   "possibly_defined_and_pose_fail": 84,
+   "possibly_defined_and_pose_ok": 301,
+   "onplane_fields": 3,
+   "has_picks": false
+  },
+  "cube0.5": {
+   "rows": 393,
+   "certainly_undefined": 31,
+   "no_pose": 31,
+   "undefined_and_pose_fail": 31,
+   "undefined_and_pose_ok": 0,
+   "possibly_defined_and_pose_fail": 70,
+   "possibly_defined_and_pose_ok": 292,
+   "onplane_fields": 3,
+   "has_picks": false
+  },
+  "all_pickers_possibly_defined": 339,
+  "share_upper_bound": 0.8626
+ },
+ "past4": {
+  "grid": {
+   "rows": 393,
+   "certainly_undefined": 72,
+   "no_pose": 72,
+   "undefined_and_pose_fail": 72,
+   "undefined_and_pose_ok": 0,
+   "possibly_defined_and_pose_fail": 115,
+   "possibly_defined_and_pose_ok": 206,
+   "onplane_fields": 3,
+   "has_picks": false
+  },
+  "sd": {
+   "rows": 393,
+   "certainly_undefined": 69,
+   "no_pose": 69,
+   "undefined_and_pose_fail": 69,
+   "undefined_and_pose_ok": 0,
+   "possibly_defined_and_pose_fail": 126,
+   "possibly_defined_and_pose_ok": 198,
+   "onplane_fields": 3,
+   "has_picks": false
+  },
+  "dpp0.5": {
+   "rows": 393,
+   "certainly_undefined": 54,
+   "no_pose": 54,
+   "undefined_and_pose_fail": 54,
+   "undefined_and_pose_ok": 0,
+   "possibly_defined_and_pose_fail": 115,
+   "possibly_defined_and_pose_ok": 224,
+   "onplane_fields": 3,
+   "has_picks": false
+  },
+  "cube0.5": {
+   "rows": 393,
+   "certainly_undefined": 86,
+   "no_pose": 86,
+   "undefined_and_pose_fail": 86,
+   "undefined_and_pose_ok": 0,
+   "possibly_defined_and_pose_fail": 87,
+   "possibly_defined_and_pose_ok": 220,
+   "onplane_fields": 3,
+   "has_picks": false
+  },
+  "all_pickers_possibly_defined": 272,
+  "share_upper_bound": 0.6921
+ }
+}

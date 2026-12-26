@@ -1,0 +1,406 @@
+{
+ "rows": [
+  {
+   "row": "T99 grid",
+   "map": "same",
+   "claimed": 115,
+   "recount": 115.0,
+   "per_file": [
+    115
+   ],
+   "n": [
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    null
+   ]
+  },
+  {
+   "row": "T99 grid",
+   "map": "ret10",
+   "claimed": 123,
+   "recount": 123.0,
+   "per_file": [
+    123
+   ],
+   "n": [
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "ret10"
+   ]
+  },
+  {
+   "row": "T99 grid",
+   "map": "past4",
+   "claimed": 187,
+   "recount": 187.0,
+   "per_file": [
+    187
+   ],
+   "n": [
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "past4"
+   ]
+  },
+  {
+   "row": "T99 sd",
+   "map": "same",
+   "claimed": 134,
+   "recount": null,
+   "note": "row file missing"
+  },
+  {
+   "row": "T99 sd",
+   "map": "ret10",
+   "claimed": 143,
+   "recount": 143.0,
+   "per_file": [
+    143
+   ],
+   "n": [
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "ret10"
+   ]
+  },
+  {
+   "row": "T99 sd",
+   "map": "past4",
+   "claimed": 195,
+   "recount": 195.0,
+   "per_file": [
+    195
+   ],
+   "n": [
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "past4"
+   ]
+  },
+  {
+   "row": "T99 dpp0.5",
+   "map": "same",
+   "claimed": 90,
+   "recount": 90.0,
+   "per_file": [
+    90
+   ],
+   "n": [
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    null
+   ]
+  },
+  {
+   "row": "T99 dpp0.5",
+   "map": "ret10",
+   "claimed": 92,
+   "recount": 92.0,
+   "per_file": [
+    92
+   ],
+   "n": [
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "ret10"
+   ]
+  },
+  {
+   "row": "T99 dpp0.5",
+   "map": "past4",
+   "claimed": 169,
+   "recount": 169.0,
+   "per_file": [
+    169
+   ],
+   "n": [
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "past4"
+   ]
+  },
+  {
+   "row": "T80 filled depth (3 hidden sets)",
+   "map": "ret10",
+   "claimed": 99.3,
+   "recount": 99.3,
+   "per_file": [
+    100,
+    98,
+    100
+   ],
+   "n": [
+    393,
+    393,
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "ret10",
+    "ret10",
+    "ret10"
+   ]
+  },
+  {
+   "row": "T80 filled depth (3 hidden sets)",
+   "map": "past4",
+   "claimed": 164.0,
+   "recount": 164.0,
+   "per_file": [
+    164,
+    165,
+    163
+   ],
+   "n": [
+    393,
+    393,
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "past4",
+    "past4",
+    "past4"
+   ]
+  },
+  {
+   "row": "T80 no map point (3 hidden sets)",
+   "map": "ret10",
+   "claimed": 113.3,
+   "recount": 113.3,
+   "per_file": [
+    113,
+    109,
+    118
+   ],
+   "n": [
+    393,
+    393,
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "ret10",
+    "ret10",
+    "ret10"
+   ]
+  },
+  {
+   "row": "T80 no map point (3 hidden sets)",
+   "map": "past4",
+   "claimed": 187.0,
+   "recount": 187.0,
+   "per_file": [
+    190,
+    187,
+    184
+   ],
+   "n": [
+    393,
+    393,
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "past4",
+    "past4",
+    "past4"
+   ]
+  },
+  {
+   "row": "T80 pixel DPP",
+   "map": "ret10",
+   "claimed": 125,
+   "recount": 125.0,
+   "per_file": [
+    125
+   ],
+   "n": [
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "ret10"
+   ]
+  },
+  {
+   "row": "T80 pixel DPP",
+   "map": "past4",
+   "claimed": 177,
+   "recount": 177.0,
+   "per_file": [
+    177
+   ],
+   "n": [
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "past4"
+   ]
+  },
+  {
+   "row": "T75 random of top 200 (3 seeds)",
+   "map": "ret10",
+   "claimed": 189.0,
+   "recount": 189.0,
+   "per_file": [
+    191,
+    184,
+    192
+   ],
+   "n": [
+    393,
+    393,
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "ret10",
+    "ret10",
+    "ret10"
+   ]
+  },
+  {
+   "row": "T75 random of top 200 (3 seeds)",
+   "map": "past4",
+   "claimed": 243.3,
+   "recount": 243.3,
+   "per_file": [
+    243,
+    239,
+    248
+   ],
+   "n": [
+    393,
+    393,
+    393
+   ],
+   "off": 0.0,
+   "file_map": [
+    "past4",
+    "past4",
+    "past4"
+   ]
+  }
+ ],
+ "tonight": [
+  {
+   "row": "cube0.5",
+   "map": "ret10",
+   "claimed": 101,
+   "recount": 101,
+   "n": 393,
+   "off": 0,
+   "note": null
+  },
+  {
+   "row": "cube0.5",
+   "map": "past4",
+   "claimed": 173,
+   "recount": 173,
+   "n": 393,
+   "off": 0,
+   "note": null
+  },
+  {
+   "row": "ssc",
+   "map": "ret10",
+   "claimed": 127,
+   "recount": 127,
+   "n": 393,
+   "off": 0,
+   "note": null
+  },
+  {
+   "row": "ssc",
+   "map": "past4",
+   "claimed": 204,
+   "recount": 204,
+   "n": 393,
+   "off": 0,
+   "note": null
+  },
+  {
+   "row": "dpp0.5",
+   "map": "ret10",
+   "claimed": 92,
+   "recount": 92,
+   "n": 393,
+   "off": 0,
+   "note": null
+  },
+  {
+   "row": "dppsv0.5",
+   "map": "ret10",
+   "claimed": 143,
+   "recount": 143,
+   "n": 393,
+   "off": 0,
+   "note": null
+  },
+  {
+   "row": "dppsv0.5",
+   "map": "past4",
+   "claimed": 195,
+   "recount": 195,
+   "n": 393,
+   "off": 0,
+   "note": null
+  },
+  {
+   "row": "dpp0.5a0.5",
+   "map": "ret10",
+   "claimed": 91,
+   "recount": 91,
+   "n": 393,
+   "off": 0,
+   "note": null
+  },
+  {
+   "row": "dpp0.5a0.5",
+   "map": "past4",
+   "claimed": 166,
+   "recount": 166,
+   "n": 393,
+   "off": 0,
+   "note": null
+  }
+ ],
+ "past4": {
+  "oldtown/P001": {
+   "queries": 240,
+   "exactly4": 231,
+   "fewer_at_start": 9,
+   "future": 0,
+   "more_than4": 0,
+   "fewer_but_4_exist": 0,
+   "differs": 0
+  },
+  "hospital/P041": {
+   "queries": 153,
+   "exactly4": 146,
+   "fewer_at_start": 7,
+   "future": 0,
+   "more_than4": 0,
+   "fewer_but_4_exist": 0,
+   "differs": 0
+  }
+ }
+}
