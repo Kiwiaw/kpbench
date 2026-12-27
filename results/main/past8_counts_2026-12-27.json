@@ -1,0 +1,62 @@
+{
+ "ret10": {
+  "fails": {
+   "grid": 123,
+   "sd": 143,
+   "dpp0.5": 92,
+   "cube0.5": 101
+  },
+  "all_three_fail": 80,
+  "all_four_fail": 70,
+  "no_pose_among_all_four": {
+   "grid": 14,
+   "sd": 15,
+   "dpp0.5": 6,
+   "cube0.5": 20
+  },
+  "pose_but_wrong_among_all_four": {
+   "grid": 56,
+   "sd": 55,
+   "dpp0.5": 64,
+   "cube0.5": 50
+  },
+  "no_pose_under_every_rule": 2,
+  "pose_under_every_rule": 42
+ },
+ "past4": {
+  "fails": {
+   "grid": 187,
+   "sd": 195,
+   "dpp0.5": 169,
+   "cube0.5": 173
+  },
+  "all_three_fail": 145,
+  "all_four_fail": 136,
+  "no_pose_among_all_four": {
+   "grid": 67,
+   "sd": 60,
+   "dpp0.5": 47,
+   "cube0.5": 73
+  },
+  "pose_but_wrong_among_all_four": {
+   "grid": 69,
+   "sd": 76,
+   "dpp0.5": 89,
+   "cube0.5": 63
+  },
+  "no_pose_under_every_rule": 24,
+  "pose_under_every_rule": 39
+ },
+ "past8": {
+  "fails": {
+   "grid": 191,
+   "sd": 202,
+   "dpp0.5": 171
+  },
+  "all_three_fail": 149
+ },
+ "dpp0.5_past8_vs_past4": {
+  "rescued": 5,
+  "new_fails": 7
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "frames": 393,
+ "order_check_failed": 0,
+ "scored": 393,
+ "frames_with_nonpositive_score": 383,
+ "score_max_median": 1617.3586,
+ "score_min_median": -215.6927,
+ "ratio_median": 0.5818,
+ "ratio_p10": 0.372,
+ "ratio_p90": 0.7623,
+ "g": 1.836
+}

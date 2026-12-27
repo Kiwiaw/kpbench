@@ -1,0 +1,114 @@
+{
+ "ret10": {
+  "grid": {
+   "flat_fails": 123,
+   "reproduces": true,
+   "c15_defined": 393,
+   "c15_undef_pose_fail": 0,
+   "c15_undef_pose_ok": 0,
+   "c14_defined": 368,
+   "c14_no_pose": 25,
+   "c14_lt4": 0,
+   "c14_eig_le0": 0,
+   "c14_undef_pose_fail": 25,
+   "c14_undef_pose_ok": 0
+  },
+  "sd": {
+   "flat_fails": 143,
+   "reproduces": true,
+   "c15_defined": 393,
+   "c15_undef_pose_fail": 0,
+   "c15_undef_pose_ok": 0,
+   "c14_defined": 362,
+   "c14_no_pose": 31,
+   "c14_lt4": 0,
+   "c14_eig_le0": 0,
+   "c14_undef_pose_fail": 31,
+   "c14_undef_pose_ok": 0
+  },
+  "dpp0.5": {
+   "flat_fails": 92,
+   "reproduces": true,
+   "c15_defined": 393,
+   "c15_undef_pose_fail": 0,
+   "c15_undef_pose_ok": 0,
+   "c14_defined": 385,
+   "c14_no_pose": 8,
+   "c14_lt4": 0,
+   "c14_eig_le0": 0,
+   "c14_undef_pose_fail": 8,
+   "c14_undef_pose_ok": 0
+  },
+  "cube0.5": {
+   "flat_fails": 101,
+   "reproduces": true,
+   "c15_defined": 393,
+   "c15_undef_pose_fail": 0,
+   "c15_undef_pose_ok": 0,
+   "c14_defined": 362,
+   "c14_no_pose": 31,
+   "c14_lt4": 0,
+   "c14_eig_le0": 0,
+   "c14_undef_pose_fail": 31,
+   "c14_undef_pose_ok": 0
+  },
+  "c15_defined_all_four": 393,
+  "c14_defined_all_four": 339
+ },
+ "past4": {
+  "grid": {
+   "flat_fails": 187,
+   "reproduces": true,
+   "c15_defined": 393,
+   "c15_undef_pose_fail": 0,
+   "c15_undef_pose_ok": 0,
+   "c14_defined": 321,
+   "c14_no_pose": 72,
+   "c14_lt4": 0,
+   "c14_eig_le0": 0,
+   "c14_undef_pose_fail": 72,
+   "c14_undef_pose_ok": 0
+  },
+  "sd": {
+   "flat_fails": 195,
+   "reproduces": true,
+   "c15_defined": 393,
+   "c15_undef_pose_fail": 0,
+   "c15_undef_pose_ok": 0,
+   "c14_defined": 324,
+   "c14_no_pose": 69,
+   "c14_lt4": 0,
+   "c14_eig_le0": 0,
+   "c14_undef_pose_fail": 69,
+   "c14_undef_pose_ok": 0
+  },
+  "dpp0.5": {
+   "flat_fails": 169,
+   "reproduces": true,
+   "c15_defined": 393,
+   "c15_undef_pose_fail": 0,
+   "c15_undef_pose_ok": 0,
+   "c14_defined": 339,
+   "c14_no_pose": 54,
+   "c14_lt4": 0,
+   "c14_eig_le0": 0,
+   "c14_undef_pose_fail": 54,
+   "c14_undef_pose_ok": 0
+  },
+  "cube0.5": {
+   "flat_fails": 173,
+   "reproduces": true,
+   "c15_defined": 393,
+   "c15_undef_pose_fail": 0,
+   "c15_undef_pose_ok": 0,
+   "c14_defined": 307,
+   "c14_no_pose": 86,
+   "c14_lt4": 0,
+   "c14_eig_le0": 0,
+   "c14_undef_pose_fail": 86,
+   "c14_undef_pose_ok": 0
+  },
+  "c15_defined_all_four": 393,
+  "c14_defined_all_four": 272
+ }
+}

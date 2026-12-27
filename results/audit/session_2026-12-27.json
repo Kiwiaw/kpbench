@@ -1,0 +1,168 @@
+[
+ {
+  "lane": "main",
+  "picker": "dpp0.5",
+  "map": "past8",
+  "run_log": 171,
+  "recount": 171,
+  "n_flat": 393,
+  "expected": null,
+  "verdict": "PASS",
+  "past8_future_or_over8": 0,
+  "past8_short_maps": 49
+ },
+ {
+  "lane": "main",
+  "picker": "grid",
+  "map": "past8",
+  "run_log": 191,
+  "recount": 191,
+  "n_flat": 393,
+  "expected": null,
+  "verdict": "PASS",
+  "past8_future_or_over8": 0,
+  "past8_short_maps": 49
+ },
+ {
+  "lane": "main",
+  "picker": "sd",
+  "map": "past8",
+  "run_log": 202,
+  "recount": 202,
+  "n_flat": 393,
+  "expected": null,
+  "verdict": "PASS",
+  "past8_future_or_over8": 0,
+  "past8_short_maps": 49
+ },
+ {
+  "lane": "sub1",
+  "picker": "grid",
+  "map": "past4",
+  "run_log": 187,
+  "recount": 187,
+  "n_flat": 393,
+  "expected": 187,
+  "verdict": "PASS"
+ },
+ {
+  "lane": "sub1",
+  "picker": "sd",
+  "map": "past4",
+  "run_log": 195,
+  "recount": 195,
+  "n_flat": 393,
+  "expected": 195,
+  "verdict": "PASS"
+ },
+ {
+  "lane": "sub1",
+  "picker": "dpp0.5",
+  "map": "past4",
+  "run_log": 169,
+  "recount": 169,
+  "n_flat": 393,
+  "expected": 169,
+  "verdict": "PASS"
+ },
+ {
+  "lane": "sub1",
+  "picker": "cube0.5",
+  "map": "past4",
+  "run_log": 173,
+  "recount": 173,
+  "n_flat": 393,
+  "expected": 173,
+  "verdict": "PASS"
+ },
+ {
+  "lane": "sub1",
+  "picker": "grid",
+  "map": "ret10",
+  "run_log": 123,
+  "recount": 123,
+  "n_flat": 393,
+  "expected": 123,
+  "verdict": "PASS"
+ },
+ {
+  "lane": "sub1",
+  "picker": "sd",
+  "map": "ret10",
+  "run_log": 143,
+  "recount": 143,
+  "n_flat": 393,
+  "expected": 143,
+  "verdict": "PASS"
+ },
+ {
+  "lane": "sub1",
+  "picker": "dpp0.5",
+  "map": "ret10",
+  "run_log": 92,
+  "recount": 92,
+  "n_flat": 393,
+  "expected": 92,
+  "verdict": "PASS"
+ },
+ {
+  "lane": "sub1",
+  "picker": "cube0.5",
+  "map": "ret10",
+  "run_log": 101,
+  "recount": 101,
+  "n_flat": 393,
+  "expected": 101,
+  "verdict": "PASS"
+ },
+ {
+  "lane": "sub4",
+  "picker": "ssc1p300",
+  "map": "past4",
+  "run_log": 211,
+  "recount": 211,
+  "n_flat": 393,
+  "expected": null,
+  "verdict": "PASS"
+ },
+ {
+  "lane": "sub4",
+  "picker": "ssc1p500",
+  "map": "past4",
+  "run_log": 207,
+  "recount": 207,
+  "n_flat": 393,
+  "expected": null,
+  "verdict": "PASS"
+ },
+ {
+  "lane": "sub4",
+  "picker": "ssc1p300",
+  "map": "ret10",
+  "run_log": 149,
+  "recount": 149,
+  "n_flat": 393,
+  "expected": null,
+  "verdict": "PASS"
+ },
+ {
+  "lane": "sub4",
+  "picker": "ssc1p500",
+  "map": "ret10",
+  "run_log": 144,
+  "recount": 144,
+  "n_flat": 393,
+  "expected": null,
+  "verdict": "PASS"
+ },
+ {
+  "lane": "sub2",
+  "picker": "sd",
+  "map": "same",
+  "run_log": 134,
+  "recount": 134,
+  "n_flat": 393,
+  "expected": 134,
+  "verdict": "PASS"
+ }
+]
