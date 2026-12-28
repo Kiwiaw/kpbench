@@ -35,3 +35,9 @@ The candidate cache was not written.
   10-frame read line, on a void arm, 2 flights): noted, not a result.
 - Objection 22 ("the rank-form quality is arbitrary"): replacing it by the true score value changes flat fails by 0-1 frames in
   ret10 and costs 0.04-0.07 rep5, so the rank form is not what produces the result.
+
+## Caveats (independent diff review, 28 Dec: no count-changing bug)
+- Score alignment with the cached candidates is checked on the first 300 candidates per frame (plus equal count and
+  non-increasing scores); the arms pick at mean rank 273-353, so alignment deeper in the list is assumed, not verified.
+- The floor and rank-form counters cover the 393 query frames, not the map keyframes: lower bounds (both arms are void already).
+- Control C equals dpp0.5 exactly when every score is positive (tested).
