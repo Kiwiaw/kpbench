@@ -1,0 +1,414 @@
+{
+ "n": 68,
+ "passed": 68,
+ "checks": [
+  {
+   "what": "dpp0.5 ret10 flat fails",
+   "got": 92,
+   "want": 92,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 ret10 own fails solvable",
+   "got": 12,
+   "want": 12,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 ret10 pose_every_rule n",
+   "got": 42,
+   "want": 42,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 ret10 pose_every_rule solvable",
+   "got": 5,
+   "want": 5,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 ret10 pose_every_rule zero",
+   "got": 22,
+   "want": 22,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 ret10 no_pose_every_rule n",
+   "got": 2,
+   "want": 2,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 ret10 no_pose_every_rule solvable",
+   "got": 0,
+   "want": 0,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 ret10 no_pose_every_rule zero",
+   "got": 2,
+   "want": 2,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 ret10 mixed n",
+   "got": 26,
+   "want": 26,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 ret10 mixed solvable",
+   "got": 0,
+   "want": 0,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 ret10 mixed zero",
+   "got": 16,
+   "want": 16,
+   "ok": true
+  },
+  {
+   "what": "grid ret10 flat fails",
+   "got": 123,
+   "want": 123,
+   "ok": true
+  },
+  {
+   "what": "grid ret10 own fails solvable",
+   "got": 22,
+   "want": 22,
+   "ok": true
+  },
+  {
+   "what": "grid ret10 pose_every_rule n",
+   "got": 42,
+   "want": 42,
+   "ok": true
+  },
+  {
+   "what": "grid ret10 pose_every_rule solvable",
+   "got": 2,
+   "want": 2,
+   "ok": true
+  },
+  {
+   "what": "grid ret10 pose_every_rule zero",
+   "got": 22,
+   "want": 22,
+   "ok": true
+  },
+  {
+   "what": "grid ret10 no_pose_every_rule n",
+   "got": 2,
+   "want": 2,
+   "ok": true
+  },
+  {
+   "what": "grid ret10 no_pose_every_rule solvable",
+   "got": 0,
+   "want": 0,
+   "ok": true
+  },
+  {
+   "what": "grid ret10 no_pose_every_rule zero",
+   "got": 1,
+   "want": 1,
+   "ok": true
+  },
+  {
+   "what": "grid ret10 mixed n",
+   "got": 26,
+   "want": 26,
+   "ok": true
+  },
+  {
+   "what": "grid ret10 mixed solvable",
+   "got": 0,
+   "want": 0,
+   "ok": true
+  },
+  {
+   "what": "grid ret10 mixed zero",
+   "got": 17,
+   "want": 17,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 past4 flat fails",
+   "got": 169,
+   "want": 169,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 past4 own fails solvable",
+   "got": 10,
+   "want": 10,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 past4 pose_every_rule n",
+   "got": 39,
+   "want": 39,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 past4 pose_every_rule solvable",
+   "got": 1,
+   "want": 1,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 past4 pose_every_rule zero",
+   "got": 28,
+   "want": 28,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 past4 no_pose_every_rule n",
+   "got": 24,
+   "want": 24,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 past4 no_pose_every_rule solvable",
+   "got": 0,
+   "want": 0,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 past4 no_pose_every_rule zero",
+   "got": 19,
+   "want": 19,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 past4 mixed n",
+   "got": 73,
+   "want": 73,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 past4 mixed solvable",
+   "got": 0,
+   "want": 0,
+   "ok": true
+  },
+  {
+   "what": "dpp0.5 past4 mixed zero",
+   "got": 51,
+   "want": 51,
+   "ok": true
+  },
+  {
+   "what": "grid past4 flat fails",
+   "got": 187,
+   "want": 187,
+   "ok": true
+  },
+  {
+   "what": "grid past4 own fails solvable",
+   "got": 16,
+   "want": 16,
+   "ok": true
+  },
+  {
+   "what": "grid past4 pose_every_rule n",
+   "got": 39,
+   "want": 39,
+   "ok": true
+  },
+  {
+   "what": "grid past4 pose_every_rule solvable",
+   "got": 1,
+   "want": 1,
+   "ok": true
+  },
+  {
+   "what": "grid past4 pose_every_rule zero",
+   "got": 27,
+   "want": 27,
+   "ok": true
+  },
+  {
+   "what": "grid past4 no_pose_every_rule n",
+   "got": 24,
+   "want": 24,
+   "ok": true
+  },
+  {
+   "what": "grid past4 no_pose_every_rule solvable",
+   "got": 0,
+   "want": 0,
+   "ok": true
+  },
+  {
+   "what": "grid past4 no_pose_every_rule zero",
+   "got": 17,
+   "want": 17,
+   "ok": true
+  },
+  {
+   "what": "grid past4 mixed n",
+   "got": 73,
+   "want": 73,
+   "ok": true
+  },
+  {
+   "what": "grid past4 mixed solvable",
+   "got": 2,
+   "want": 2,
+   "ok": true
+  },
+  {
+   "what": "grid past4 mixed zero",
+   "got": 45,
+   "want": 45,
+   "ok": true
+  },
+  {
+   "what": "cand15 grid ret10 fails",
+   "got": 123,
+   "want": 123,
+   "ok": true
+  },
+  {
+   "what": "cand15 sd ret10 fails",
+   "got": 143,
+   "want": 143,
+   "ok": true
+  },
+  {
+   "what": "cand15 dpp0.5 ret10 fails",
+   "got": 92,
+   "want": 92,
+   "ok": true
+  },
+  {
+   "what": "cand15 cube0.5 ret10 fails",
+   "got": 101,
+   "want": 101,
+   "ok": true
+  },
+  {
+   "what": "cand15 grid|sd ret10 discordant",
+   "got": 40,
+   "want": 40,
+   "ok": true
+  },
+  {
+   "what": "cand15 dpp0.5|sd ret10 discordant",
+   "got": 67,
+   "want": 67,
+   "ok": true
+  },
+  {
+   "what": "cand15 grid past4 fails",
+   "got": 187,
+   "want": 187,
+   "ok": true
+  },
+  {
+   "what": "cand15 sd past4 fails",
+   "got": 195,
+   "want": 195,
+   "ok": true
+  },
+  {
+   "what": "cand15 dpp0.5 past4 fails",
+   "got": 169,
+   "want": 169,
+   "ok": true
+  },
+  {
+   "what": "cand15 cube0.5 past4 fails",
+   "got": 173,
+   "want": 173,
+   "ok": true
+  },
+  {
+   "what": "cand15 grid|sd past4 discordant",
+   "got": 42,
+   "want": 42,
+   "ok": true
+  },
+  {
+   "what": "cand15 dpp0.5|sd past4 discordant",
+   "got": 56,
+   "want": 56,
+   "ok": true
+  },
+  {
+   "what": "dppsp0.5g1.836 ret10 flat fails",
+   "got": 91,
+   "want": 91,
+   "ok": true
+  },
+  {
+   "what": "dppsp0.5g1.836 ret10 rep5",
+   "got": 0.3183,
+   "want": 0.3183,
+   "ok": true
+  },
+  {
+   "what": "dppsp0.5g1.836 past4 flat fails",
+   "got": 158,
+   "want": 158,
+   "ok": true
+  },
+  {
+   "what": "dppsp0.5g1.836 past4 rep5",
+   "got": 0.3183,
+   "want": 0.3183,
+   "ok": true
+  },
+  {
+   "what": "dppsp0.5g0.918 ret10 flat fails",
+   "got": 92,
+   "want": 92,
+   "ok": true
+  },
+  {
+   "what": "dppsp0.5g0.918 ret10 rep5",
+   "got": 0.2879,
+   "want": 0.2879,
+   "ok": true
+  },
+  {
+   "what": "dppsp0.5g0.918 past4 flat fails",
+   "got": 166,
+   "want": 166,
+   "ok": true
+  },
+  {
+   "what": "dppsp0.5g0.918 past4 rep5",
+   "got": 0.2879,
+   "want": 0.2879,
+   "ok": true
+  },
+  {
+   "what": "dppsp0.5c ret10 flat fails",
+   "got": 93,
+   "want": 93,
+   "ok": true
+  },
+  {
+   "what": "dppsp0.5c ret10 rep5",
+   "got": 0.359,
+   "want": 0.359,
+   "ok": true
+  },
+  {
+   "what": "dppsp0.5c past4 flat fails",
+   "got": 167,
+   "want": 167,
+   "ok": true
+  },
+  {
+   "what": "dppsp0.5c past4 rep5",
+   "got": 0.359,
+   "want": 0.359,
+   "ok": true
+  }
+ ]
+}

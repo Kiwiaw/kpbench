@@ -1,0 +1,157 @@
+{
+ "ret10": {
+  "all_four_fail": 70,
+  "dpp0.5": {
+   "flat_fails": 92,
+   "pass_frames": {
+    "n": 301,
+    "solvable": 283,
+    "median_gt_matches": 48.0,
+    "median_matches": 79.0
+   },
+   "own_fails": {
+    "n": 92,
+    "solvable": 12
+   },
+   "pose_every_rule": {
+    "n": 42,
+    "solvable": 5,
+    "ge6": 10,
+    "zero": 22,
+    "median_gt_matches": 0.0,
+    "median_matches": 67.0
+   },
+   "no_pose_every_rule": {
+    "n": 2,
+    "solvable": 0,
+    "ge6": 0,
+    "zero": 2,
+    "median_gt_matches": 0.0,
+    "median_matches": 36.5
+   },
+   "mixed": {
+    "n": 26,
+    "solvable": 0,
+    "ge6": 0,
+    "zero": 16,
+    "median_gt_matches": 0.0,
+    "median_matches": 48.0
+   }
+  },
+  "grid": {
+   "flat_fails": 123,
+   "pass_frames": {
+    "n": 270,
+    "solvable": 250,
+    "median_gt_matches": 38.5,
+    "median_matches": 72.5
+   },
+   "own_fails": {
+    "n": 123,
+    "solvable": 22
+   },
+   "pose_every_rule": {
+    "n": 42,
+    "solvable": 2,
+    "ge6": 4,
+    "zero": 22,
+    "median_gt_matches": 0.0,
+    "median_matches": 75.5
+   },
+   "no_pose_every_rule": {
+    "n": 2,
+    "solvable": 0,
+    "ge6": 0,
+    "zero": 1,
+    "median_gt_matches": 0.5,
+    "median_matches": 26.5
+   },
+   "mixed": {
+    "n": 26,
+    "solvable": 0,
+    "ge6": 0,
+    "zero": 17,
+    "median_gt_matches": 0.0,
+    "median_matches": 32.0
+   }
+  }
+ },
+ "past4": {
+  "all_four_fail": 136,
+  "dpp0.5": {
+   "flat_fails": 169,
+   "pass_frames": {
+    "n": 224,
+    "solvable": 213,
+    "median_gt_matches": 39.0,
+    "median_matches": 60.0
+   },
+   "own_fails": {
+    "n": 169,
+    "solvable": 10
+   },
+   "pose_every_rule": {
+    "n": 39,
+    "solvable": 1,
+    "ge6": 4,
+    "zero": 28,
+    "median_gt_matches": 0.0,
+    "median_matches": 45.0
+   },
+   "no_pose_every_rule": {
+    "n": 24,
+    "solvable": 0,
+    "ge6": 0,
+    "zero": 19,
+    "median_gt_matches": 0.0,
+    "median_matches": 18.0
+   },
+   "mixed": {
+    "n": 73,
+    "solvable": 0,
+    "ge6": 2,
+    "zero": 51,
+    "median_gt_matches": 0.0,
+    "median_matches": 26.0
+   }
+  },
+  "grid": {
+   "flat_fails": 187,
+   "pass_frames": {
+    "n": 206,
+    "solvable": 186,
+    "median_gt_matches": 34.0,
+    "median_matches": 52.5
+   },
+   "own_fails": {
+    "n": 187,
+    "solvable": 16
+   },
+   "pose_every_rule": {
+    "n": 39,
+    "solvable": 1,
+    "ge6": 1,
+    "zero": 27,
+    "median_gt_matches": 0.0,
+    "median_matches": 50.0
+   },
+   "no_pose_every_rule": {
+    "n": 24,
+    "solvable": 0,
+    "ge6": 0,
+    "zero": 17,
+    "median_gt_matches": 0.0,
+    "median_matches": 16.0
+   },
+   "mixed": {
+    "n": 73,
+    "solvable": 2,
+    "ge6": 2,
+    "zero": 45,
+    "median_gt_matches": 0.0,
+    "median_matches": 24.0
+   }
+  }
+ },
+ "kill": "MET: matching floor (5 of 42 < 11)"
+}

@@ -17,7 +17,7 @@ repeatability at lag 5, rows per query (for paired comparisons with kpbench.stat
 """
 import os, json, time, gzip
 import numpy as np
-from .data import Flight, to3d, DEPTH_MAX, slug
+from .data import Flight, to3d, DEPTH_MAX, slug, KMAT
 from .cache import Cands, REPO
 from .pickers import parse as parse_picker
 from .bench import match_lightglue, match_mutual, pnp, repeat, onplane, COLS

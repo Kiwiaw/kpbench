@@ -1,0 +1,179 @@
+{
+ "ret10": {
+  "per_rule": {
+   "grid": {
+    "n": 393,
+    "fails": 123,
+    "median_pass": 3607.11,
+    "median_fail": 6687.421,
+    "auroc_P2": 0.3727,
+    "within_rule_dauroc": 0.0016,
+    "within_rule_lo": -0.0022
+   },
+   "sd": {
+    "n": 393,
+    "fails": 143,
+    "median_pass": 1960.183,
+    "median_fail": 4038.635,
+    "auroc_P2": 0.3461,
+    "within_rule_dauroc": -0.0001,
+    "within_rule_lo": -0.0006
+   },
+   "dpp0.5": {
+    "n": 393,
+    "fails": 92,
+    "median_pass": 3596.95,
+    "median_fail": 8410.311,
+    "auroc_P2": 0.3352,
+    "within_rule_dauroc": -0.0049,
+    "within_rule_lo": -0.0049
+   },
+   "cube0.5": {
+    "n": 393,
+    "fails": 101,
+    "median_pass": 3598.144,
+    "median_fail": 7537.032,
+    "auroc_P2": 0.2872,
+    "within_rule_dauroc": 0.0096,
+    "within_rule_lo": -0.0078
+   }
+  },
+  "contrast": {
+   "grid|sd": {
+    "rule1": {
+     "dauroc": -0.0022,
+     "lo": -0.0055,
+     "p": 1.0,
+     "ok": false
+    },
+    "rule2": {
+     "d_mean": 1859.083,
+     "z": 6.24,
+     "ok": true
+    },
+    "rule3": {
+     "n": 40,
+     "wins": 29,
+     "share": 0.725,
+     "p": 0.0032,
+     "ok": true
+    }
+   },
+   "dpp0.5|sd": {
+    "rule1": {
+     "dauroc": -0.0034,
+     "lo": -0.0062,
+     "p": 0.7355,
+     "ok": false
+    },
+    "rule2": {
+     "d_mean": 2760.842,
+     "z": 4.3,
+     "ok": true
+    },
+    "rule3": {
+     "n": 67,
+     "wins": 48,
+     "share": 0.716,
+     "p": 0.0003,
+     "ok": true
+    }
+   }
+  },
+  "pass": false
+ },
+ "past4": {
+  "per_rule": {
+   "grid": {
+    "n": 393,
+    "fails": 187,
+    "median_pass": 3557.559,
+    "median_fail": 6187.218,
+    "auroc_P2": 0.3766,
+    "within_rule_dauroc": -0.008,
+    "within_rule_lo": -0.018
+   },
+   "sd": {
+    "n": 393,
+    "fails": 195,
+    "median_pass": 1784.316,
+    "median_fail": 3427.67,
+    "auroc_P2": 0.3408,
+    "within_rule_dauroc": -0.0045,
+    "within_rule_lo": -0.0226
+   },
+   "dpp0.5": {
+    "n": 393,
+    "fails": 169,
+    "median_pass": 2796.005,
+    "median_fail": 7162.395,
+    "auroc_P2": 0.34,
+    "within_rule_dauroc": 0.0012,
+    "within_rule_lo": 0.0011
+   },
+   "cube0.5": {
+    "n": 393,
+    "fails": 173,
+    "median_pass": 3246.931,
+    "median_fail": 7177.708,
+    "auroc_P2": 0.3222,
+    "within_rule_dauroc": 0.0037,
+    "within_rule_lo": -0.0021
+   }
+  },
+  "contrast": {
+   "grid|sd": {
+    "rule1": {
+     "dauroc": -0.0067,
+     "lo": -0.0118,
+     "p": 1.0,
+     "ok": false
+    },
+    "rule2": {
+     "d_mean": 1859.083,
+     "z": 6.24,
+     "ok": true
+    },
+    "rule3": {
+     "n": 42,
+     "wins": 24,
+     "share": 0.571,
+     "p": 0.2204,
+     "ok": false
+    }
+   },
+   "dpp0.5|sd": {
+    "rule1": {
+     "dauroc": -0.0016,
+     "lo": -0.0017,
+     "p": 1.0,
+     "ok": false
+    },
+    "rule2": {
+     "d_mean": 2760.842,
+     "z": 4.3,
+     "ok": true
+    },
+    "rule3": {
+     "n": 56,
+     "wins": 30,
+     "share": 0.536,
+     "p": 0.3444,
+     "ok": false
+    }
+   }
+  },
+  "pass": false
+ },
+ "sign": {
+  "grid|sd": {
+   "rule1_same_sign": true,
+   "rule2_same_sign": true
+  },
+  "dpp0.5|sd": {
+   "rule1_same_sign": true,
+   "rule2_same_sign": true
+  }
+ },
+ "verdict": "KILL"
+}

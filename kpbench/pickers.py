@@ -922,6 +922,10 @@ def parse(name):
     if m:                                                              # T80 item B: predicted depth (kpbench.estdepth)
         from .estdepth import pick_ed
         return pick_ed(m.group(1), parse(m.group(2)))
+    m = re.fullmatch(r'dppsp([0-9.]+)(?:g([0-9.]+)|c)', name)
+    if m:                                                              # T100 step 3: score-power quality (kpbench.scorepow)
+        from .scorepow import pick_dppsp
+        return pick_dppsp(float(m.group(1)), float(m.group(2)) if m.group(2) else None)
     m = re.fullmatch(r'n15_rspread([0-9.]+)?', name)
     if m:
         return pick_n15_rspread(float(m.group(1) or 0.5))
