@@ -1,0 +1,48 @@
+{
+ "ret10": {
+  "frames": 393,
+  "undefined": 0,
+  "mean": {
+   "grid": 0.9151,
+   "sd": 0.9029,
+   "dpp0.5": 0.8396,
+   "cube0.5": 0.8034
+  },
+  "d_dpp_minus_cube": 0.0362,
+  "ci95": [
+   0.0198,
+   0.0543
+  ],
+  "dpp_higher": 183,
+  "cube_higher": 65,
+  "tied": 145,
+  "per_flight": {
+   "hospital/P041": 0.0758,
+   "oldtown/P001": 0.011
+  }
+ },
+ "past4": {
+  "frames": 393,
+  "undefined": 0,
+  "mean": {
+   "grid": 0.9151,
+   "sd": 0.9029,
+   "dpp0.5": 0.8396,
+   "cube0.5": 0.8034
+  },
+  "d_dpp_minus_cube": 0.0362,
+  "ci95": [
+   0.0198,
+   0.0543
+  ],
+  "dpp_higher": 183,
+  "cube_higher": 65,
+  "tied": 145,
+  "per_flight": {
+   "hospital/P041": 0.0758,
+   "oldtown/P001": 0.011
+  }
+ },
+ "same_in_both_maps": true,
+ "kill": "not met: +0.0362, |d| >= 0.01"
+}

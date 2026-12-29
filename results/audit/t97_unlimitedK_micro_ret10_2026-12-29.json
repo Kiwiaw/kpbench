@@ -1,0 +1,35 @@
+{
+ "map": "ret10",
+ "frames": 70,
+ "secs": 86.3,
+ "pose_every_rule": {
+  "n": 42,
+  "passed": 3,
+  "solvable": 22,
+  "zero_true": 14,
+  "median_matches": 1685.5,
+  "median_true": 23.5,
+  "median_picks": 2000.0
+ },
+ "no_pose_every_rule": {
+  "n": 2,
+  "passed": 0,
+  "solvable": 0,
+  "zero_true": 2,
+  "median_matches": 213.0,
+  "median_true": 0.0,
+  "median_picks": 2000.0
+ },
+ "mixed": {
+  "n": 26,
+  "passed": 1,
+  "solvable": 6,
+  "zero_true": 11,
+  "median_matches": 357.5,
+  "median_true": 1.5,
+  "median_picks": 2000.0
+ },
+ "passed": 4,
+ "solvable": 28,
+ "kill": "not met: 4 of 70 pass (<= 12): floor stands"
+}

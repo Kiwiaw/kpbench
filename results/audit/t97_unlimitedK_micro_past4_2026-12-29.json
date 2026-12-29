@@ -1,0 +1,34 @@
+{
+ "map": "past4",
+ "frames": 136,
+ "secs": 58.0,
+ "pose_every_rule": {
+  "n": 39,
+  "passed": 0,
+  "solvable": 14,
+  "zero_true": 20,
+  "median_matches": 1327.0,
+  "median_true": 0.0,
+  "median_picks": 2000.0
+ },
+ "no_pose_every_rule": {
+  "n": 24,
+  "passed": 2,
+  "solvable": 3,
+  "zero_true": 16,
+  "median_matches": 64.5,
+  "median_true": 0.0,
+  "median_picks": 2000.0
+ },
+ "mixed": {
+  "n": 73,
+  "passed": 4,
+  "solvable": 14,
+  "zero_true": 43,
+  "median_matches": 270.0,
+  "median_true": 0.0,
+  "median_picks": 2000.0
+ },
+ "passed": 6,
+ "solvable": 31
+}

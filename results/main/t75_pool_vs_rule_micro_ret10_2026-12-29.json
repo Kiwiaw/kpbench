@@ -1,0 +1,56 @@
+{
+ "map": "ret10",
+ "arms": {
+  "pool400+grid": {
+   "flat_fails": 123,
+   "rep5": 0.3031,
+   "secs": 254.4
+  },
+  "pool300+grid": {
+   "flat_fails": 133,
+   "rep5": 0.3118,
+   "secs": 235.6
+  },
+  "pool500+grid": {
+   "flat_fails": 124,
+   "rep5": 0.2947,
+   "secs": 234.0
+  },
+  "pool2000+grid": {
+   "flat_fails": 123,
+   "rep5": 0.2501,
+   "secs": 236.6
+  },
+  "pool300+dpp0.5": {
+   "flat_fails": 102,
+   "rep5": 0.3628,
+   "secs": 233.7
+  },
+  "pool500+dpp0.5": {
+   "flat_fails": 96,
+   "rep5": 0.362,
+   "secs": 236.5
+  }
+ },
+ "grid_vs_ssc": {
+  "300": {
+   "grid": 133,
+   "ssc": 149,
+   "only_grid": 12,
+   "only_ssc": 28
+  },
+  "500": {
+   "grid": 124,
+   "ssc": 144,
+   "only_grid": 11,
+   "only_ssc": 31
+  },
+  "2000": {
+   "grid": 123,
+   "ssc": 127,
+   "only_grid": 18,
+   "only_ssc": 22
+  }
+ },
+ "kill": "not separable on MICRO (133 in 128-142)"
+}

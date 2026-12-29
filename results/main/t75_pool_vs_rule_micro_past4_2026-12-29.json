@@ -1,0 +1,55 @@
+{
+ "map": "past4",
+ "arms": {
+  "pool400+grid": {
+   "flat_fails": 187,
+   "rep5": 0.3031,
+   "secs": 133.9
+  },
+  "pool300+grid": {
+   "flat_fails": 189,
+   "rep5": 0.3118,
+   "secs": 105.2
+  },
+  "pool500+grid": {
+   "flat_fails": 181,
+   "rep5": 0.2947,
+   "secs": 107.5
+  },
+  "pool2000+grid": {
+   "flat_fails": 185,
+   "rep5": 0.2501,
+   "secs": 115.6
+  },
+  "pool300+dpp0.5": {
+   "flat_fails": 174,
+   "rep5": 0.3628,
+   "secs": 44.1
+  },
+  "pool500+dpp0.5": {
+   "flat_fails": 166,
+   "rep5": 0.362,
+   "secs": 43.5
+  }
+ },
+ "grid_vs_ssc": {
+  "300": {
+   "grid": 189,
+   "ssc": 211,
+   "only_grid": 18,
+   "only_ssc": 40
+  },
+  "500": {
+   "grid": 181,
+   "ssc": 207,
+   "only_grid": 10,
+   "only_ssc": 36
+  },
+  "2000": {
+   "grid": 185,
+   "ssc": 204,
+   "only_grid": 20,
+   "only_ssc": 39
+  }
+ }
+}

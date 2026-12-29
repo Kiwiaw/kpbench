@@ -1,0 +1,28 @@
+{
+ "frames": 70,
+ "per": {
+  "grid s0": 0,
+  "sd s0": 0,
+  "dpp0.5 s0": 0,
+  "cube0.5 s0": 0,
+  "grid s1": 0,
+  "sd s1": 0,
+  "dpp0.5 s1": 1,
+  "cube0.5 s1": 1,
+  "grid s2": 0,
+  "sd s2": 0,
+  "dpp0.5 s2": 1,
+  "cube0.5 s2": 2,
+  "grid s3": 0,
+  "sd s3": 1,
+  "dpp0.5 s3": 1,
+  "cube0.5 s3": 2
+ },
+ "moved": 5,
+ "moved_by_group": {
+  "pose_every_rule": 4,
+  "no_pose_every_rule": 0,
+  "mixed": 1
+ },
+ "kill": "not met: 5 of 70 move (>= 5): headline printed with the re-seed range"
+}
