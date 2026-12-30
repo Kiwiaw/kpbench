@@ -1,0 +1,186 @@
+{
+ "flights_all": 31,
+ "flights_with_flat": 27,
+ "counts": {
+  "dpp": 192,
+  "grid": 247,
+  "n": 1813
+ },
+ "frame_weighted_pt": 3.034,
+ "flight_equal_mean_pt": 1.237,
+ "median_pt": 0.0,
+ "better": 11,
+ "worse": 3,
+ "tied": 13,
+ "signflip_p_two_sided": 0.201,
+ "draws": 100000,
+ "flight_equal_min20": {
+  "n": 18,
+  "mean_pt": 2.897
+ },
+ "per_flight": {
+  "factory_P000": {
+   "n": 16,
+   "dpp": 3,
+   "grid": 2,
+   "diff_pt": -6.25
+  },
+  "factory_P001": {
+   "n": 102,
+   "dpp": 5,
+   "grid": 6,
+   "diff_pt": 0.98
+  },
+  "factory_P002": {
+   "n": 1,
+   "dpp": 0,
+   "grid": 0,
+   "diff_pt": 0.0
+  },
+  "factory_P003": {
+   "n": 41,
+   "dpp": 0,
+   "grid": 0,
+   "diff_pt": 0.0
+  },
+  "factory_P004": {
+   "n": 17,
+   "dpp": 0,
+   "grid": 0,
+   "diff_pt": 0.0
+  },
+  "factory_P005": {
+   "n": 2,
+   "dpp": 0,
+   "grid": 0,
+   "diff_pt": 0.0
+  },
+  "factory_P006": {
+   "n": 49,
+   "dpp": 7,
+   "grid": 9,
+   "diff_pt": 4.082
+  },
+  "factory_P007": {
+   "n": 46,
+   "dpp": 3,
+   "grid": 7,
+   "diff_pt": 8.696
+  },
+  "factory_P008": {
+   "n": 30,
+   "dpp": 1,
+   "grid": 0,
+   "diff_pt": -3.333
+  },
+  "hospital_P037": {
+   "n": 11,
+   "dpp": 0,
+   "grid": 0,
+   "diff_pt": 0.0
+  },
+  "hospital_P040": {
+   "n": 8,
+   "dpp": 5,
+   "grid": 4,
+   "diff_pt": -12.5
+  },
+  "hospital_P041": {
+   "n": 153,
+   "dpp": 40,
+   "grid": 51,
+   "diff_pt": 7.19
+  },
+  "hospital_P042": {
+   "n": 13,
+   "dpp": 10,
+   "grid": 10,
+   "diff_pt": 0.0
+  },
+  "hospital_P043": {
+   "n": 204,
+   "dpp": 22,
+   "grid": 26,
+   "diff_pt": 1.961
+  },
+  "hospital_P044": {
+   "n": 4,
+   "dpp": 0,
+   "grid": 0,
+   "diff_pt": 0.0
+  },
+  "hospital_P046": {
+   "n": 102,
+   "dpp": 5,
+   "grid": 8,
+   "diff_pt": 2.941
+  },
+  "hospital_P047": {
+   "n": 13,
+   "dpp": 0,
+   "grid": 0,
+   "diff_pt": 0.0
+  },
+  "hospital_P048": {
+   "n": 54,
+   "dpp": 1,
+   "grid": 2,
+   "diff_pt": 1.852
+  },
+  "oldtown_P000": {
+   "n": 156,
+   "dpp": 0,
+   "grid": 0,
+   "diff_pt": 0.0
+  },
+  "oldtown_P001": {
+   "n": 240,
+   "dpp": 49,
+   "grid": 58,
+   "diff_pt": 3.75
+  },
+  "oldtown_P002": {
+   "n": 86,
+   "dpp": 0,
+   "grid": 11,
+   "diff_pt": 12.791
+  },
+  "oldtown_P003": {
+   "n": 152,
+   "dpp": 12,
+   "grid": 13,
+   "diff_pt": 0.658
+  },
+  "oldtown_P004": {
+   "n": 32,
+   "dpp": 0,
+   "grid": 0,
+   "diff_pt": 0.0
+  },
+  "oldtown_P005": {
+   "n": 33,
+   "dpp": 0,
+   "grid": 0,
+   "diff_pt": 0.0
+  },
+  "oldtown_P006": {
+   "n": 75,
+   "dpp": 0,
+   "grid": 0,
+   "diff_pt": 0.0
+  },
+  "oldtown_P007": {
+   "n": 104,
+   "dpp": 29,
+   "grid": 40,
+   "diff_pt": 10.577
+  },
+  "oldtown_P008": {
+   "n": 69,
+   "dpp": 0,
+   "grid": 0,
+   "diff_pt": 0.0
+  }
+ },
+ "kill": "MET: sign-flip p 0.2010 > 0.05: not significant at flight level"
+}

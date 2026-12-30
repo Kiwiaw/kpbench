@@ -1,0 +1,358 @@
+{
+ "strict": {
+  "ret10": {
+   "0.85": {
+    "n": 393,
+    "grid": 123,
+    "sd": 143,
+    "dpp0.5": 92,
+    "cube0.5": 101,
+    "all_rule": 70,
+    "share": 0.761,
+    "judged": true,
+    "order": true
+   },
+   "0.90": {
+    "n": 325,
+    "grid": 114,
+    "sd": 132,
+    "dpp0.5": 83,
+    "cube0.5": 91,
+    "all_rule": 64,
+    "share": 0.771,
+    "judged": true,
+    "order": true
+   },
+   "0.95": {
+    "n": 272,
+    "grid": 104,
+    "sd": 118,
+    "dpp0.5": 79,
+    "cube0.5": 83,
+    "all_rule": 61,
+    "share": 0.772,
+    "judged": true,
+    "order": true
+   },
+   "0.98": {
+    "n": 208,
+    "grid": 92,
+    "sd": 104,
+    "dpp0.5": 71,
+    "cube0.5": 75,
+    "all_rule": 56,
+    "share": 0.789,
+    "judged": true,
+    "order": true
+   }
+  },
+  "past4": {
+   "0.85": {
+    "n": 393,
+    "grid": 187,
+    "sd": 195,
+    "dpp0.5": 169,
+    "cube0.5": 173,
+    "all_rule": 136,
+    "share": 0.805,
+    "judged": true,
+    "order": true
+   },
+   "0.90": {
+    "n": 325,
+    "grid": 169,
+    "sd": 176,
+    "dpp0.5": 149,
+    "cube0.5": 151,
+    "all_rule": 120,
+    "share": 0.805,
+    "judged": true,
+    "order": true
+   },
+   "0.95": {
+    "n": 272,
+    "grid": 146,
+    "sd": 155,
+    "dpp0.5": 130,
+    "cube0.5": 129,
+    "all_rule": 108,
+    "share": 0.831,
+    "judged": true,
+    "order": true
+   },
+   "0.98": {
+    "n": 208,
+    "grid": 122,
+    "sd": 131,
+    "dpp0.5": 109,
+    "cube0.5": 108,
+    "all_rule": 92,
+    "share": 0.844,
+    "judged": true,
+    "order": true
+   }
+  }
+ },
+ "thresholds": {
+  "ret10": {
+   "2 deg / 5 cm": {
+    "n": 393,
+    "grid": 128,
+    "sd": 150,
+    "dpp0.5": 108,
+    "cube0.5": 119,
+    "all_rule": 75,
+    "share": 0.694,
+    "judged": true,
+    "order": true
+   },
+   "1 deg / 10 cm": {
+    "n": 393,
+    "grid": 127,
+    "sd": 149,
+    "dpp0.5": 98,
+    "cube0.5": 112,
+    "all_rule": 76,
+    "share": 0.776,
+    "judged": true,
+    "order": true
+   },
+   "2 deg / 10 cm": {
+    "n": 393,
+    "grid": 124,
+    "sd": 146,
+    "dpp0.5": 94,
+    "cube0.5": 109,
+    "all_rule": 71,
+    "share": 0.755,
+    "judged": true,
+    "order": true
+   },
+   "1 deg / 25 cm": {
+    "n": 393,
+    "grid": 126,
+    "sd": 146,
+    "dpp0.5": 96,
+    "cube0.5": 104,
+    "all_rule": 75,
+    "share": 0.781,
+    "judged": true,
+    "order": true
+   },
+   "2 deg / 25 cm": {
+    "n": 393,
+    "grid": 123,
+    "sd": 143,
+    "dpp0.5": 92,
+    "cube0.5": 101,
+    "all_rule": 70,
+    "share": 0.761,
+    "judged": true,
+    "order": true
+   },
+   "2 deg / 50 cm": {
+    "n": 393,
+    "grid": 122,
+    "sd": 141,
+    "dpp0.5": 91,
+    "cube0.5": 100,
+    "all_rule": 69,
+    "share": 0.758,
+    "judged": true,
+    "order": true
+   },
+   "5 deg / 25 cm": {
+    "n": 393,
+    "grid": 122,
+    "sd": 141,
+    "dpp0.5": 91,
+    "cube0.5": 97,
+    "all_rule": 69,
+    "share": 0.758,
+    "judged": true,
+    "order": true
+   },
+   "5 deg / 50 cm": {
+    "n": 393,
+    "grid": 121,
+    "sd": 139,
+    "dpp0.5": 90,
+    "cube0.5": 96,
+    "all_rule": 68,
+    "share": 0.756,
+    "judged": true,
+    "order": true
+   },
+   "10 deg / 500 cm": {
+    "n": 393,
+    "grid": 73,
+    "sd": 91,
+    "dpp0.5": 45,
+    "cube0.5": 57,
+    "all_rule": 17,
+    "share": 0.378,
+    "judged": true,
+    "order": true
+   }
+  },
+  "past4": {
+   "2 deg / 5 cm": {
+    "n": 393,
+    "grid": 196,
+    "sd": 224,
+    "dpp0.5": 192,
+    "cube0.5": 208,
+    "all_rule": 152,
+    "share": 0.792,
+    "judged": true,
+    "order": true
+   },
+   "1 deg / 10 cm": {
+    "n": 393,
+    "grid": 194,
+    "sd": 205,
+    "dpp0.5": 182,
+    "cube0.5": 194,
+    "all_rule": 146,
+    "share": 0.802,
+    "judged": true,
+    "order": true
+   },
+   "2 deg / 10 cm": {
+    "n": 393,
+    "grid": 192,
+    "sd": 202,
+    "dpp0.5": 179,
+    "cube0.5": 187,
+    "all_rule": 141,
+    "share": 0.788,
+    "judged": true,
+    "order": true
+   },
+   "1 deg / 25 cm": {
+    "n": 393,
+    "grid": 189,
+    "sd": 198,
+    "dpp0.5": 173,
+    "cube0.5": 182,
+    "all_rule": 142,
+    "share": 0.821,
+    "judged": true,
+    "order": true
+   },
+   "2 deg / 25 cm": {
+    "n": 393,
+    "grid": 187,
+    "sd": 195,
+    "dpp0.5": 169,
+    "cube0.5": 173,
+    "all_rule": 136,
+    "share": 0.805,
+    "judged": true,
+    "order": true
+   },
+   "2 deg / 50 cm": {
+    "n": 393,
+    "grid": 185,
+    "sd": 194,
+    "dpp0.5": 167,
+    "cube0.5": 168,
+    "all_rule": 135,
+    "share": 0.808,
+    "judged": true,
+    "order": true
+   },
+   "5 deg / 25 cm": {
+    "n": 393,
+    "grid": 184,
+    "sd": 193,
+    "dpp0.5": 166,
+    "cube0.5": 172,
+    "all_rule": 135,
+    "share": 0.813,
+    "judged": true,
+    "order": true
+   },
+   "5 deg / 50 cm": {
+    "n": 393,
+    "grid": 180,
+    "sd": 190,
+    "dpp0.5": 164,
+    "cube0.5": 167,
+    "all_rule": 134,
+    "share": 0.817,
+    "judged": true,
+    "order": true
+   },
+   "10 deg / 500 cm": {
+    "n": 393,
+    "grid": 114,
+    "sd": 127,
+    "dpp0.5": 100,
+    "cube0.5": 121,
+    "all_rule": 54,
+    "share": 0.54,
+    "judged": true,
+    "order": true
+   }
+  }
+ },
+ "loose_old_map": {
+  "0.55": {
+   "n": 799,
+   "grid": 127,
+   "sd": 151,
+   "dpp0.5": 98,
+   "cube0.5": 110,
+   "all_rule": 72,
+   "share": 0.735,
+   "judged": true,
+   "order": true
+  },
+  "0.70": {
+   "n": 576,
+   "grid": 120,
+   "sd": 139,
+   "dpp0.5": 96,
+   "cube0.5": 102,
+   "all_rule": 70,
+   "share": 0.729,
+   "judged": true,
+   "order": true
+  },
+  "0.80": {
+   "n": 453,
+   "grid": 114,
+   "sd": 133,
+   "dpp0.5": 91,
+   "cube0.5": 99,
+   "all_rule": 69,
+   "share": 0.758,
+   "judged": true,
+   "order": true
+  },
+  "0.85": {
+   "n": 393,
+   "grid": 109,
+   "sd": 127,
+   "dpp0.5": 89,
+   "cube0.5": 94,
+   "all_rule": 69,
+   "share": 0.775,
+   "judged": true,
+   "order": true
+  }
+ },
+ "share_range_judged": [
+  0.378,
+  0.844
+ ],
+ "cells": 30,
+ "judged": 30,
+ "share_outside_60_90": [
+  "thresholds 10 deg / 500 cm: 0.378",
+  "thresholds 10 deg / 500 cm: 0.540"
+ ],
+ "order_flips_flatdef": [],
+ "kill": "MET: definition-dependent (2 share cells outside 60-90 %, 0 order flips)"
+}

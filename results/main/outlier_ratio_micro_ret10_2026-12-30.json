@@ -1,0 +1,66 @@
+{
+ "map": "ret10",
+ "frames": 70,
+ "secs": 72.1,
+ "base_passed": 4,
+ "solvable12": 28,
+ "a_oracle": {
+  "n": 28,
+  "passed": 25,
+  "passed_base": 4,
+  "all_frames_passed": 29,
+  "median_true": 80.0
+ },
+ "b_top": {
+  "50": {
+   "seed0": 2,
+   "seeds123": [
+    2,
+    2,
+    2
+   ],
+   "cell": 2,
+   "any_seed123": 2,
+   "every_seed123": 2,
+   "median_true_share": 0.0,
+   "median_true_kept": 0.0,
+   "frames_12_true_kept": 4
+  },
+  "100": {
+   "seed0": 2,
+   "seeds123": [
+    3,
+    3,
+    2
+   ],
+   "cell": 3,
+   "any_seed123": 3,
+   "every_seed123": 2,
+   "median_true_share": 0.0,
+   "median_true_kept": 0.0,
+   "frames_12_true_kept": 10
+  },
+  "200": {
+   "seed0": 2,
+   "seeds123": [
+    2,
+    1,
+    2
+   ],
+   "cell": 2,
+   "any_seed123": 2,
+   "every_seed123": 1,
+   "median_true_share": 0.0,
+   "median_true_kept": 0.0,
+   "frames_12_true_kept": 17
+  }
+ },
+ "true_share_all": 0.0057,
+ "c_counts": {
+  ">=6": 32,
+  ">=12": 28,
+  ">=20": 27
+ },
+ "kill_a": "not met: 25 of 28 pass with only true matches (>= 14)",
+ "kill_b": "MET: best cell rescues 3 of 70 (< 10): diagnosis only, no MAIN candidate"
+}
