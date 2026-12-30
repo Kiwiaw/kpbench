@@ -1,0 +1,247 @@
+{
+ "ret10": {
+  "rules": {
+   "grid": {
+    "fails": 123,
+    "median_true": 28.0,
+    "mean_true": 29.01,
+    "median_matches": 72.0,
+    "median_share": 0.4242,
+    "mean_share": 0.4056,
+    "frames_under_12_true": 121,
+    "fails_under_12_true": 101,
+    "onplane_median": 0.95,
+    "fail_onplane_above": [
+     89,
+     184
+    ],
+    "fail_onplane_at_or_below": [
+     34,
+     209
+    ]
+   },
+   "sd": {
+    "fails": 143,
+    "median_true": 28.0,
+    "mean_true": 31.1,
+    "median_matches": 75.0,
+    "median_share": 0.4304,
+    "mean_share": 0.4267,
+    "frames_under_12_true": 127,
+    "fails_under_12_true": 111,
+    "onplane_median": 0.96,
+    "fail_onplane_above": [
+     105,
+     187
+    ],
+    "fail_onplane_at_or_below": [
+     38,
+     206
+    ]
+   },
+   "dpp0.5": {
+    "fails": 92,
+    "median_true": 39.0,
+    "mean_true": 37.29,
+    "median_matches": 74.0,
+    "median_share": 0.5397,
+    "mean_share": 0.4813,
+    "frames_under_12_true": 98,
+    "fails_under_12_true": 80,
+    "onplane_median": 0.87,
+    "fail_onplane_above": [
+     69,
+     195
+    ],
+    "fail_onplane_at_or_below": [
+     23,
+     198
+    ]
+   },
+   "cube0.5": {
+    "fails": 101,
+    "median_true": 28.0,
+    "mean_true": 31.06,
+    "median_matches": 67.0,
+    "median_share": 0.4706,
+    "mean_share": 0.4397,
+    "frames_under_12_true": 104,
+    "fails_under_12_true": 86,
+    "onplane_median": 0.82,
+    "fail_onplane_above": [
+     69,
+     188
+    ],
+    "fail_onplane_at_or_below": [
+     32,
+     205
+    ]
+   }
+  },
+  "dpp0.5-cube0.5": {
+   "frames": 393,
+   "share_diff": 0.0416,
+   "share_ci95": [
+    0.0201,
+    0.0628
+   ],
+   "share_per_flight": {
+    "hospital/P041": 0.0467,
+    "oldtown/P001": 0.0383
+   },
+   "count_diff": 6.23,
+   "count_ci95": [
+    4.9103,
+    7.6331
+   ],
+   "count_per_flight": {
+    "hospital/P041": 7.24,
+    "oldtown/P001": 5.59
+   }
+  },
+  "dpp0.5-grid": {
+   "frames": 393,
+   "share_diff": 0.0756,
+   "share_ci95": [
+    0.0448,
+    0.1048
+   ],
+   "share_per_flight": {
+    "hospital/P041": 0.0404,
+    "oldtown/P001": 0.0981
+   },
+   "count_diff": 8.29,
+   "count_ci95": [
+    5.4558,
+    11.158
+   ],
+   "count_per_flight": {
+    "hospital/P041": 5.89,
+    "oldtown/P001": 9.82
+   }
+  }
+ },
+ "past4": {
+  "rules": {
+   "grid": {
+    "fails": 187,
+    "median_true": 12.0,
+    "mean_true": 19.85,
+    "median_matches": 44.0,
+    "median_share": 0.3443,
+    "mean_share": 0.3757,
+    "frames_under_12_true": 191,
+    "fails_under_12_true": 171,
+    "onplane_median": 0.95,
+    "fail_onplane_above": [
+     117,
+     184
+    ],
+    "fail_onplane_at_or_below": [
+     70,
+     209
+    ]
+   },
+   "sd": {
+    "fails": 195,
+    "median_true": 13.0,
+    "mean_true": 22.3,
+    "median_matches": 44.0,
+    "median_share": 0.3556,
+    "mean_share": 0.3946,
+    "frames_under_12_true": 189,
+    "fails_under_12_true": 171,
+    "onplane_median": 0.96,
+    "fail_onplane_above": [
+     129,
+     187
+    ],
+    "fail_onplane_at_or_below": [
+     66,
+     206
+    ]
+   },
+   "dpp0.5": {
+    "fails": 169,
+    "median_true": 18.0,
+    "mean_true": 24.9,
+    "median_matches": 47.0,
+    "median_share": 0.4286,
+    "mean_share": 0.4209,
+    "frames_under_12_true": 170,
+    "fails_under_12_true": 159,
+    "onplane_median": 0.87,
+    "fail_onplane_above": [
+     107,
+     195
+    ],
+    "fail_onplane_at_or_below": [
+     62,
+     198
+    ]
+   },
+   "cube0.5": {
+    "fails": 173,
+    "median_true": 13.0,
+    "mean_true": 20.24,
+    "median_matches": 39.0,
+    "median_share": 0.3958,
+    "mean_share": 0.3918,
+    "frames_under_12_true": 188,
+    "fails_under_12_true": 162,
+    "onplane_median": 0.82,
+    "fail_onplane_above": [
+     98,
+     188
+    ],
+    "fail_onplane_at_or_below": [
+     75,
+     205
+    ]
+   }
+  },
+  "dpp0.5-cube0.5": {
+   "frames": 393,
+   "share_diff": 0.0291,
+   "share_ci95": [
+    0.012,
+    0.0464
+   ],
+   "share_per_flight": {
+    "hospital/P041": 0.0261,
+    "oldtown/P001": 0.031
+   },
+   "count_diff": 4.67,
+   "count_ci95": [
+    3.4535,
+    5.9883
+   ],
+   "count_per_flight": {
+    "hospital/P041": 4.8,
+    "oldtown/P001": 4.58
+   }
+  },
+  "dpp0.5-grid": {
+   "frames": 393,
+   "share_diff": 0.0452,
+   "share_ci95": [
+    0.0085,
+    0.0773
+   ],
+   "share_per_flight": {
+    "hospital/P041": 0.0323,
+    "oldtown/P001": 0.0534
+   },
+   "count_diff": 5.06,
+   "count_ci95": [
+    2.3056,
+    7.835
+   ],
+   "count_per_flight": {
+    "hospital/P041": 3.78,
+    "oldtown/P001": 5.87
+   }
+  }
+ },
+ "kill": "not met: true-share difference dpp0.5 - cube0.5 (ret10) +0.0416 [+0.0201, +0.0628], per flight [0.0467, 0.0383]"
+}
