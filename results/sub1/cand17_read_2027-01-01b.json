@@ -1,0 +1,227 @@
+{
+ "ret10": {
+  "per_rule": {
+   "grid": {
+    "fails": 123,
+    "shifted": 66,
+    "rate": 0.1679,
+    "no_pose": 25,
+    "rotation_off": 32,
+    "shifted_share_of_fails": 0.537,
+    "per_flight": {
+     "hospital/P041": 15,
+     "oldtown/P001": 51
+    }
+   },
+   "sd": {
+    "fails": 143,
+    "shifted": 61,
+    "rate": 0.1552,
+    "no_pose": 31,
+    "rotation_off": 51,
+    "shifted_share_of_fails": 0.427,
+    "per_flight": {
+     "hospital/P041": 10,
+     "oldtown/P001": 51
+    }
+   },
+   "dpp0.5": {
+    "fails": 92,
+    "shifted": 49,
+    "rate": 0.1247,
+    "no_pose": 8,
+    "rotation_off": 35,
+    "shifted_share_of_fails": 0.533,
+    "per_flight": {
+     "hospital/P041": 18,
+     "oldtown/P001": 31
+    }
+   },
+   "cube0.5": {
+    "fails": 101,
+    "shifted": 36,
+    "rate": 0.0916,
+    "no_pose": 31,
+    "rotation_off": 34,
+    "shifted_share_of_fails": 0.356,
+    "per_flight": {
+     "hospital/P041": 8,
+     "oldtown/P001": 28
+    }
+   }
+  },
+  "contrast": {
+   "grid|sd": {
+    "rule1": {
+     "dauroc": 0.1954,
+     "lo": 0.0629,
+     "p": 0.0,
+     "ok": true
+    },
+    "rule2": {
+     "d_rate_sd_minus_uniform": -0.0127,
+     "z": -0.65,
+     "ci95_blocks": [
+      -0.0541,
+      0.0249
+     ],
+     "per_flight": {
+      "hospital/P041": -0.0327,
+      "oldtown/P001": 0.0
+     },
+     "ok": false
+    },
+    "rule3": {
+     "n": 40,
+     "untied": 13,
+     "wins": 13,
+     "share": 1.0,
+     "p": 0.0001,
+     "ok": true
+    }
+   },
+   "dpp0.5|sd": {
+    "rule1": {
+     "dauroc": 0.1671,
+     "lo": 0.0595,
+     "p": 0.0,
+     "ok": true
+    },
+    "rule2": {
+     "d_rate_sd_minus_uniform": 0.0305,
+     "z": 0.76,
+     "ci95_blocks": [
+      -0.0453,
+      0.1132
+     ],
+     "per_flight": {
+      "hospital/P041": -0.0523,
+      "oldtown/P001": 0.0833
+     },
+     "ok": false
+    },
+    "rule3": {
+     "n": 67,
+     "untied": 30,
+     "wins": 30,
+     "share": 1.0,
+     "p": 0.0,
+     "ok": true
+    }
+   }
+  }
+ },
+ "past4": {
+  "per_rule": {
+   "grid": {
+    "fails": 187,
+    "shifted": 66,
+    "rate": 0.1679,
+    "no_pose": 72,
+    "rotation_off": 49,
+    "shifted_share_of_fails": 0.353,
+    "per_flight": {
+     "hospital/P041": 18,
+     "oldtown/P001": 48
+    }
+   },
+   "sd": {
+    "fails": 195,
+    "shifted": 62,
+    "rate": 0.1578,
+    "no_pose": 69,
+    "rotation_off": 64,
+    "shifted_share_of_fails": 0.318,
+    "per_flight": {
+     "hospital/P041": 17,
+     "oldtown/P001": 45
+    }
+   },
+   "dpp0.5": {
+    "fails": 169,
+    "shifted": 57,
+    "rate": 0.145,
+    "no_pose": 54,
+    "rotation_off": 58,
+    "shifted_share_of_fails": 0.337,
+    "per_flight": {
+     "hospital/P041": 27,
+     "oldtown/P001": 30
+    }
+   },
+   "cube0.5": {
+    "fails": 173,
+    "shifted": 45,
+    "rate": 0.1145,
+    "no_pose": 86,
+    "rotation_off": 42,
+    "shifted_share_of_fails": 0.26,
+    "per_flight": {
+     "hospital/P041": 18,
+     "oldtown/P001": 27
+    }
+   }
+  },
+  "contrast": {
+   "grid|sd": {
+    "rule1": {
+     "dauroc": 0.1328,
+     "lo": 0.0514,
+     "p": 0.0,
+     "ok": true
+    },
+    "rule2": {
+     "d_rate_sd_minus_uniform": -0.0102,
+     "z": -0.8,
+     "ci95_blocks": [
+      -0.0367,
+      0.0139
+     ],
+     "per_flight": {
+      "hospital/P041": -0.0065,
+      "oldtown/P001": -0.0125
+     },
+     "ok": false
+    },
+    "rule3": {
+     "n": 42,
+     "untied": 16,
+     "wins": 16,
+     "share": 1.0,
+     "p": 0.0,
+     "ok": true
+    }
+   },
+   "dpp0.5|sd": {
+    "rule1": {
+     "dauroc": 0.1036,
+     "lo": 0.0448,
+     "p": 0.0,
+     "ok": true
+    },
+    "rule2": {
+     "d_rate_sd_minus_uniform": 0.0127,
+     "z": 0.5,
+     "ci95_blocks": [
+      -0.0389,
+      0.0625
+     ],
+     "per_flight": {
+      "hospital/P041": -0.0654,
+      "oldtown/P001": 0.0625
+     },
+     "ok": false
+    },
+    "rule3": {
+     "n": 56,
+     "untied": 23,
+     "wins": 23,
+     "share": 1.0,
+     "p": 0.0,
+     "ok": true
+    }
+   }
+  }
+ },
+ "kill": "MET: 4 of 12 rule cells fail (ret10 grid|sd rule2; ret10 dpp0.5|sd rule2; past4 grid|sd rule2; past4 dpp0.5|sd rule2); rule-2 intervals covering 0: ret10 grid|sd [-0.0541, +0.0249]; ret10 dpp0.5|sd [-0.0453, +0.1132]; past4 grid|sd [-0.0367, +0.0139]; past4 dpp0.5|sd [-0.0389, +0.0625] -> tally 0 of 15"
+}

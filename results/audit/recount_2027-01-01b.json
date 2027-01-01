@@ -1,0 +1,380 @@
+{
+ "ret10": {
+  "T103": {
+   "frames": {
+    "recount": 28,
+    "stored": 28,
+    "ok": true
+   },
+   "failing": {
+    "recount": 24,
+    "stored": 24,
+    "ok": true
+   },
+   "median_inliers": {
+    "recount": 426.5,
+    "stored": 426.5,
+    "ok": true
+   },
+   "median_true": {
+    "recount": 70.5,
+    "stored": 70.5,
+    "ok": true
+   },
+   "rotation_right": {
+    "recount": 21,
+    "stored": 21,
+    "ok": true
+   },
+   "larger": {
+    "recount": 24,
+    "stored": 24,
+    "ok": true
+   },
+   "median_true_share": {
+    "recount": 0.0952,
+    "stored": 0.0953,
+    "ok": true
+   }
+  },
+  "T104": {
+   "grid|sd": {
+    "mean_diff": {
+     "recount": -0.0211,
+     "stored": -0.0211,
+     "ok": true
+    },
+    "ci_lo": {
+     "recount": -0.0403,
+     "stored": -0.0401,
+     "ok": true
+    },
+    "ci_hi": {
+     "recount": -0.0038,
+     "stored": -0.0041,
+     "ok": true
+    },
+    "z": {
+     "recount": -2.26,
+     "stored": -2.28
+    },
+    "rule3_n": {
+     "recount": 40,
+     "stored": 40,
+     "ok": true
+    },
+    "rule3_wins": {
+     "recount": 38,
+     "stored": 38,
+     "ok": true
+    },
+    "dauroc": {
+     "recount": 0.2412,
+     "stored": 0.2412,
+     "ok": true
+    },
+    "dauroc_lo": {
+     "recount": -0.0196,
+     "stored": -0.0196,
+     "ok": true
+    }
+   },
+   "dpp0.5|sd": {
+    "mean_diff": {
+     "recount": 0.0545,
+     "stored": 0.0545,
+     "ok": true
+    },
+    "ci_lo": {
+     "recount": 0.0157,
+     "stored": 0.0169,
+     "ok": true
+    },
+    "ci_hi": {
+     "recount": 0.0933,
+     "stored": 0.0911,
+     "ok": true
+    },
+    "z": {
+     "recount": 2.78,
+     "stored": 2.75
+    },
+    "rule3_n": {
+     "recount": 67,
+     "stored": 67,
+     "ok": true
+    },
+    "rule3_wins": {
+     "recount": 64,
+     "stored": 64,
+     "ok": true
+    },
+    "dauroc": {
+     "recount": 0.193,
+     "stored": 0.193,
+     "ok": true
+    },
+    "dauroc_lo": {
+     "recount": -0.0608,
+     "stored": -0.0608,
+     "ok": true
+    }
+   },
+   "cells": {
+    "grid|sd rule1": {
+     "recount": false,
+     "stored": false
+    },
+    "grid|sd rule2": {
+     "recount": false,
+     "stored": false
+    },
+    "grid|sd rule3": {
+     "recount": true,
+     "stored": true
+    },
+    "dpp0.5|sd rule1": {
+     "recount": false,
+     "stored": false
+    },
+    "dpp0.5|sd rule2": {
+     "recount": true,
+     "stored": true
+    },
+    "dpp0.5|sd rule3": {
+     "recount": true,
+     "stored": true
+    }
+   },
+   "cells_failing": 3
+  },
+  "T106": {
+   "frames": 393,
+   "per_frame_agreement": [
+    393,
+    393,
+    100.0
+   ],
+   "starved": {
+    "recount": 42,
+    "stored": 42,
+    "ok": true
+   },
+   "lack_010": {
+    "recount": 0,
+    "stored": 0,
+    "ok": true
+   },
+   "lack_030": {
+    "recount": 0,
+    "stored": 0,
+    "ok": true
+   },
+   "passing": {
+    "recount": 301,
+    "stored": 301,
+    "ok": true
+   },
+   "median_C_starved": {
+    "recount": 0.906,
+    "stored": 0.906,
+    "ok": true
+   },
+   "median_C_passing": {
+    "recount": 0.992,
+    "stored": 0.992,
+    "ok": true
+   }
+  }
+ },
+ "past4": {
+  "T103": {
+   "frames": {
+    "recount": 31,
+    "stored": 31,
+    "ok": true
+   },
+   "failing": {
+    "recount": 24,
+    "stored": 24,
+    "ok": true
+   },
+   "median_inliers": {
+    "recount": 456.0,
+    "stored": 456.0,
+    "ok": true
+   },
+   "median_true": {
+    "recount": 41.0,
+    "stored": 41.0,
+    "ok": true
+   },
+   "rotation_right": {
+    "recount": 18,
+    "stored": 18,
+    "ok": true
+   },
+   "larger": {
+    "recount": 23,
+    "stored": 23,
+    "ok": true
+   },
+   "median_true_share": {
+    "recount": 0.112,
+    "stored": 0.112,
+    "ok": true
+   }
+  },
+  "T104": {
+   "grid|sd": {
+    "mean_diff": {
+     "recount": -0.0189,
+     "stored": -0.0189,
+     "ok": true
+    },
+    "ci_lo": {
+     "recount": -0.0453,
+     "stored": -0.0456,
+     "ok": true
+    },
+    "ci_hi": {
+     "recount": 0.0077,
+     "stored": 0.0073,
+     "ok": true
+    },
+    "z": {
+     "recount": -1.39,
+     "stored": -1.4
+    },
+    "rule3_n": {
+     "recount": 42,
+     "stored": 42,
+     "ok": true
+    },
+    "rule3_wins": {
+     "recount": 31,
+     "stored": 31,
+     "ok": true
+    },
+    "dauroc": {
+     "recount": 0.159,
+     "stored": 0.159,
+     "ok": true
+    },
+    "dauroc_lo": {
+     "recount": 0.0531,
+     "stored": 0.0531,
+     "ok": true
+    }
+   },
+   "dpp0.5|sd": {
+    "mean_diff": {
+     "recount": 0.0263,
+     "stored": 0.0263,
+     "ok": true
+    },
+    "ci_lo": {
+     "recount": -0.0091,
+     "stored": -0.0087,
+     "ok": true
+    },
+    "ci_hi": {
+     "recount": 0.0606,
+     "stored": 0.0607,
+     "ok": true
+    },
+    "z": {
+     "recount": 1.48,
+     "stored": 1.47
+    },
+    "rule3_n": {
+     "recount": 56,
+     "stored": 56,
+     "ok": true
+    },
+    "rule3_wins": {
+     "recount": 50,
+     "stored": 50,
+     "ok": true
+    },
+    "dauroc": {
+     "recount": 0.1255,
+     "stored": 0.1255,
+     "ok": true
+    },
+    "dauroc_lo": {
+     "recount": 0.0405,
+     "stored": 0.0405,
+     "ok": true
+    }
+   },
+   "cells": {
+    "grid|sd rule1": {
+     "recount": true,
+     "stored": true
+    },
+    "grid|sd rule2": {
+     "recount": false,
+     "stored": false
+    },
+    "grid|sd rule3": {
+     "recount": true,
+     "stored": true
+    },
+    "dpp0.5|sd rule1": {
+     "recount": true,
+     "stored": true
+    },
+    "dpp0.5|sd rule2": {
+     "recount": false,
+     "stored": false
+    },
+    "dpp0.5|sd rule3": {
+     "recount": true,
+     "stored": true
+    }
+   },
+   "cells_failing": 2
+  },
+  "T106": {
+   "frames": 393,
+   "per_frame_agreement": [
+    393,
+    393,
+    100.0
+   ],
+   "starved": {
+    "recount": 105,
+    "stored": 105,
+    "ok": true
+   },
+   "lack_010": {
+    "recount": 25,
+    "stored": 25,
+    "ok": true
+   },
+   "lack_030": {
+    "recount": 47,
+    "stored": 47,
+    "ok": true
+   },
+   "passing": {
+    "recount": 224,
+    "stored": 224,
+    "ok": true
+   },
+   "median_C_starved": {
+    "recount": 0.334,
+    "stored": 0.334,
+    "ok": true
+   },
+   "median_C_passing": {
+    "recount": 0.861,
+    "stored": 0.861,
+    "ok": true
+   }
+  }
+ },
+ "T104_cells_failing": 5,
+ "kill": "not met: every count exact, every median and interval end inside its tolerance, per-frame agreement >= 95 %"
+}
