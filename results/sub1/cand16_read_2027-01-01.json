@@ -1,0 +1,210 @@
+{
+ "ret10": {
+  "per_rule": {
+   "grid": {
+    "fails": 123,
+    "mean_S": 0.4056,
+    "median_pass": 0.565,
+    "median_fail": 0.0423,
+    "zero_S": 42,
+    "auroc_S": 0.9817,
+    "within_rule_dauroc": 0.2511,
+    "within_rule_lo": 0.0768
+   },
+   "sd": {
+    "fails": 143,
+    "mean_S": 0.4267,
+    "median_pass": 0.6339,
+    "median_fail": 0.0667,
+    "zero_S": 50,
+    "auroc_S": 0.9677,
+    "within_rule_dauroc": 0.219,
+    "within_rule_lo": -0.1133
+   },
+   "dpp0.5": {
+    "fails": 92,
+    "mean_S": 0.4813,
+    "median_pass": 0.6333,
+    "median_fail": 0.027,
+    "zero_S": 42,
+    "auroc_S": 0.9661,
+    "within_rule_dauroc": 0.1639,
+    "within_rule_lo": 0.0434
+   },
+   "cube0.5": {
+    "fails": 101,
+    "mean_S": 0.4397,
+    "median_pass": 0.5525,
+    "median_fail": 0.0286,
+    "zero_S": 48,
+    "auroc_S": 0.9723,
+    "within_rule_dauroc": 0.1221,
+    "within_rule_lo": 0.0171
+   }
+  },
+  "contrast": {
+   "grid|sd": {
+    "rule1": {
+     "dauroc": 0.2412,
+     "lo": -0.0196,
+     "p": 0.252,
+     "ok": false
+    },
+    "rule2": {
+     "d_mean": -0.0211,
+     "z": -2.28,
+     "ci95_blocks": [
+      -0.0401,
+      -0.0041
+     ],
+     "per_flight": {
+      "hospital/P041": -0.0187,
+      "oldtown/P001": -0.0226
+     },
+     "ok": false
+    },
+    "rule3": {
+     "n": 40,
+     "wins": 38,
+     "share": 0.95,
+     "p": 0.0,
+     "ok": true
+    }
+   },
+   "dpp0.5|sd": {
+    "rule1": {
+     "dauroc": 0.193,
+     "lo": -0.0608,
+     "p": 0.2645,
+     "ok": false
+    },
+    "rule2": {
+     "d_mean": 0.0545,
+     "z": 2.75,
+     "ci95_blocks": [
+      0.0169,
+      0.0911
+     ],
+     "per_flight": {
+      "hospital/P041": 0.0216,
+      "oldtown/P001": 0.0755
+     },
+     "ok": true
+    },
+    "rule3": {
+     "n": 67,
+     "wins": 64,
+     "share": 0.955,
+     "p": 0.0,
+     "ok": true
+    }
+   }
+  },
+  "pass": false
+ },
+ "past4": {
+  "per_rule": {
+   "grid": {
+    "fails": 187,
+    "mean_S": 0.3757,
+    "median_pass": 0.6793,
+    "median_fail": 0.0,
+    "zero_S": 94,
+    "auroc_S": 0.9743,
+    "within_rule_dauroc": 0.1469,
+    "within_rule_lo": 0.0667
+   },
+   "sd": {
+    "fails": 195,
+    "mean_S": 0.3946,
+    "median_pass": 0.7198,
+    "median_fail": 0.0,
+    "zero_S": 105,
+    "auroc_S": 0.9467,
+    "within_rule_dauroc": 0.1636,
+    "within_rule_lo": 0.0404
+   },
+   "dpp0.5": {
+    "fails": 169,
+    "mean_S": 0.4209,
+    "median_pass": 0.7014,
+    "median_fail": 0.0,
+    "zero_S": 100,
+    "auroc_S": 0.9689,
+    "within_rule_dauroc": 0.0806,
+    "within_rule_lo": 0.0321
+   },
+   "cube0.5": {
+    "fails": 173,
+    "mean_S": 0.3918,
+    "median_pass": 0.6434,
+    "median_fail": 0.0,
+    "zero_S": 95,
+    "auroc_S": 0.9681,
+    "within_rule_dauroc": 0.0569,
+    "within_rule_lo": 0.0252
+   }
+  },
+  "contrast": {
+   "grid|sd": {
+    "rule1": {
+     "dauroc": 0.159,
+     "lo": 0.0531,
+     "p": 0.0,
+     "ok": true
+    },
+    "rule2": {
+     "d_mean": -0.0189,
+     "z": -1.4,
+     "ci95_blocks": [
+      -0.0456,
+      0.0073
+     ],
+     "per_flight": {
+      "hospital/P041": -0.0088,
+      "oldtown/P001": -0.0254
+     },
+     "ok": false
+    },
+    "rule3": {
+     "n": 42,
+     "wins": 31,
+     "share": 0.738,
+     "p": 0.0014,
+     "ok": true
+    }
+   },
+   "dpp0.5|sd": {
+    "rule1": {
+     "dauroc": 0.1255,
+     "lo": 0.0405,
+     "p": 0.0,
+     "ok": true
+    },
+    "rule2": {
+     "d_mean": 0.0263,
+     "z": 1.47,
+     "ci95_blocks": [
+      -0.0087,
+      0.0607
+     ],
+     "per_flight": {
+      "hospital/P041": 0.0235,
+      "oldtown/P001": 0.0281
+     },
+     "ok": false
+    },
+    "rule3": {
+     "n": 56,
+     "wins": 50,
+     "share": 0.893,
+     "p": 0.0,
+     "ok": true
+    }
+   }
+  },
+  "pass": false
+ },
+ "kill_dispatch": "not met: dpp0.5 - sd true-match share ret10 [+0.0169, +0.0911] (20-frame blocks)",
+ "kill_tally": "MET: 5 of 12 rule cells fail (ret10 grid|sd rule1; ret10 grid|sd rule2; ret10 dpp0.5|sd rule1; past4 grid|sd rule2; past4 dpp0.5|sd rule2): tally 0 of 14"
+}

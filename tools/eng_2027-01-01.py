@@ -61,21 +61,21 @@ def load_dump(m):
 
 
 def pnp_iters(obj, img, Rq, tq, iters):
-    """bench.pnp at seed 0 with the draw limit as a parameter -> pass (2 deg / 25 cm), inliers"""
+    """bench.pnp at seed 0 with the draw limit as a parameter -> pass (2 deg / 25 cm), inliers, position error cm, rotation error deg"""
     if len(obj) < 6:
-        return False, 0
+        return False, 0, None, None
     o = np.ascontiguousarray(obj.reshape(-1, 1, 3), dtype=np.float64); i = np.ascontiguousarray(img.reshape(-1, 1, 2), dtype=np.float64)
     try:
         cv2.setRNGSeed(0)
         ok, rvec, tvec, inl = cv2.solvePnPRansac(o, i, KMAT, None, reprojectionError=3.0, iterationsCount=int(iters), confidence=0.9999, flags=cv2.SOLVEPNP_AP3P)
         if not ok or inl is None or len(inl) < 6:
-            return False, 0
+            return False, 0, None, None
         inl = inl.ravel(); rvec, tvec = cv2.solvePnPRefineLM(o[inl], i[inl], KMAT, None, rvec, tvec)
     except cv2.error:
-        return False, 0
+        return False, 0, None, None
     R = cv2.Rodrigues(rvec)[0]; c = -R.T @ tvec.ravel(); err = 100 * np.linalg.norm(c - tq)
     rot = np.degrees(np.arccos(np.clip((np.trace(R.T.T @ Rq) - 1) / 2, -1, 1)))
-    return bool(not (err > 25 or rot > 2)), int(len(inl))
+    return bool(not (err > 25 or rot > 2)), int(len(inl)), round(float(err), 1), round(float(rot), 2)
 
 
 def need99(share, k):
@@ -91,8 +91,8 @@ def draws(m):
     for k in sorted(D):
         d = D[k]; n = len(d['obj']); tr = S[k]['true']
         if tr < 12: continue
-        t1 = time.time(); ok, ninl = pnp_iters(d['obj'], d['img'], d['R'], d['t'], DRAWS); sh = tr / n
-        per[k] = dict(n=n, true=tr, share=round(sh, 4), need3=need99(sh, 3), need4=need99(sh, 4), base=base[k], oracle=S[k]['oracle'], passed=ok, inliers=ninl, secs=round(time.time() - t1, 1))
+        t1 = time.time(); ok, ninl, err, rot = pnp_iters(d['obj'], d['img'], d['R'], d['t'], DRAWS); sh = tr / n
+        per[k] = dict(n=n, true=tr, share=round(sh, 4), need3=need99(sh, 3), need4=need99(sh, 4), base=base[k], oracle=S[k]['oracle'], passed=ok, inliers=ninl, err_cm=err, rot_deg=rot, secs=round(time.time() - t1, 1))
         print(k, per[k], flush=True)
     E = list(per.values()); n = len(E); p = sum(e['passed'] for e in E); half = (n + 1) // 2
     o = dict(map=m, draws=DRAWS, frames_all=len(D), base_passed_all=sum(base.values()), frames=n, passed=p, passed_at_2000=sum(e['base'] for e in E),
@@ -101,6 +101,12 @@ def draws(m):
              need3_within_draws=[sum(e['passed'] for e in E if e['need3'] <= DRAWS), sum(e['need3'] <= DRAWS for e in E)],
              need4_beyond=[sum(e['passed'] for e in E if e['need4'] > DRAWS), sum(e['need4'] > DRAWS for e in E)],
              median_secs=float(np.median([e['secs'] for e in E])), max_secs=max(e['secs'] for e in E), secs=round(time.time() - t0, 1), per_frame=per)
+    Fl = [e for e in E if not e['passed']]
+    o['failing'] = dict(n=len(Fl), wrong_consensus_larger_than_true_set=sum(e['inliers'] > e['true'] for e in Fl), median_inliers=float(np.median([e['inliers'] for e in Fl])),
+                        median_true=float(np.median([e['true'] for e in Fl])), median_ratio=round(float(np.median([e['inliers'] / e['true'] for e in Fl])), 2),
+                        rot_ok_pos_off=sum(e['rot_deg'] <= 2 for e in Fl), rot_off=sum(e['rot_deg'] > 2 for e in Fl),
+                        median_err_cm=float(np.median([e['err_cm'] for e in Fl])), median_rot_deg=float(np.median([e['rot_deg'] for e in Fl])),
+                        err_under_1m=sum(e['err_cm'] <= 100 for e in Fl), err_1_to_5m=sum(100 < e['err_cm'] <= 500 for e in Fl), err_over_5m=sum(e['err_cm'] > 500 for e in Fl))
     o['kill'] = ('MET in this setting: %d of %d pass with 2 million draws (< %d)' if p < half else 'NOT met in this setting: %d of %d pass with 2 million draws (>= %d)') % (p, n, half)
     return o
 

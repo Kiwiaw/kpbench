@@ -1,0 +1,125 @@
+{
+ "ret10": {
+  "frames": 70,
+  "counts": {
+   "starved": 42,
+   "base": 4,
+   "oracle": 25,
+   "solvable": 28,
+   "draws2m": 4,
+   "larger": 24
+  },
+  "cells_seeds123": {
+   "50": [
+    2,
+    2,
+    2
+   ],
+   "100": [
+    3,
+    3,
+    2
+   ],
+   "200": [
+    2,
+    1,
+    2
+   ]
+  },
+  "best_cell": 3,
+  "agreement": {
+   "true_count": [
+    70,
+    70,
+    100.0
+   ],
+   "base": [
+    70,
+    70,
+    100.0
+   ],
+   "oracle": [
+    28,
+    28,
+    100.0
+   ],
+   "top": [
+    630,
+    630,
+    100.0
+   ],
+   "draws2m": [
+    28,
+    28,
+    100.0
+   ],
+   "draws2m_inliers": [
+    28,
+    28,
+    100.0
+   ]
+  }
+ },
+ "past4": {
+  "frames": 136,
+  "counts": {
+   "starved": 105,
+   "base": 6,
+   "oracle": 28,
+   "solvable": 31,
+   "draws2m": 7,
+   "larger": 23
+  },
+  "cells_seeds123": {
+   "50": [
+    7,
+    5,
+    8
+   ],
+   "100": [
+    6,
+    7,
+    5
+   ],
+   "200": [
+    6,
+    5,
+    6
+   ]
+  },
+  "best_cell": 7,
+  "agreement": {
+   "true_count": [
+    136,
+    136,
+    100.0
+   ],
+   "base": [
+    136,
+    136,
+    100.0
+   ],
+   "oracle": [
+    31,
+    31,
+    100.0
+   ],
+   "top": [
+    1224,
+    1224,
+    100.0
+   ],
+   "draws2m": [
+    31,
+    31,
+    100.0
+   ],
+   "draws2m_inliers": [
+    31,
+    31,
+    100.0
+   ]
+  }
+ },
+ "kill": "not met: every headline count exact, agreement >= 95 % in every quantity"
+}

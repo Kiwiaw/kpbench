@@ -21,8 +21,8 @@
   7
  ],
  "median_secs": 0.0,
- "max_secs": 1.0,
- "secs": 7.1,
+ "max_secs": 0.9,
+ "secs": 6.7,
  "per_frame": {
   "hospital/P041:316": {
    "n": 500,
@@ -34,6 +34,8 @@
    "oracle": false,
    "passed": false,
    "inliers": 98,
+   "err_cm": 99.2,
+   "rot_deg": 0.19,
    "secs": 0.2
   },
   "hospital/P041:325": {
@@ -46,6 +48,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 676,
+   "err_cm": 299.6,
+   "rot_deg": 0.09,
    "secs": 0.0
   },
   "hospital/P041:326": {
@@ -58,6 +62,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 164,
+   "err_cm": 299.6,
+   "rot_deg": 0.19,
    "secs": 0.0
   },
   "hospital/P041:344": {
@@ -70,6 +76,8 @@
    "oracle": false,
    "passed": false,
    "inliers": 41,
+   "err_cm": 407.4,
+   "rot_deg": 38.74,
    "secs": 0.4
   },
   "hospital/P041:354": {
@@ -82,6 +90,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 246,
+   "err_cm": 1202.5,
+   "rot_deg": 1.28,
    "secs": 0.0
   },
   "hospital/P041:356": {
@@ -94,7 +104,9 @@
    "oracle": true,
    "passed": false,
    "inliers": 103,
-   "secs": 1.0
+   "err_cm": 297.8,
+   "rot_deg": 1.03,
+   "secs": 0.9
   },
   "hospital/P041:38": {
    "n": 295,
@@ -106,6 +118,8 @@
    "oracle": true,
    "passed": true,
    "inliers": 129,
+   "err_cm": 3.0,
+   "rot_deg": 1.08,
    "secs": 0.0
   },
   "hospital/P041:62": {
@@ -118,6 +132,8 @@
    "oracle": true,
    "passed": true,
    "inliers": 146,
+   "err_cm": 0.5,
+   "rot_deg": 0.44,
    "secs": 0.0
   },
   "hospital/P041:63": {
@@ -130,7 +146,9 @@
    "oracle": false,
    "passed": false,
    "inliers": 37,
-   "secs": 0.4
+   "err_cm": 804.4,
+   "rot_deg": 4.87,
+   "secs": 0.3
   },
   "hospital/P041:66": {
    "n": 314,
@@ -142,6 +160,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 95,
+   "err_cm": 299.7,
+   "rot_deg": 0.23,
    "secs": 0.0
   },
   "oldtown/P001:24": {
@@ -154,6 +174,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 946,
+   "err_cm": 230.1,
+   "rot_deg": 0.11,
    "secs": 0.0
   },
   "oldtown/P001:243": {
@@ -166,6 +188,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 433,
+   "err_cm": 231.1,
+   "rot_deg": 0.18,
    "secs": 0.0
   },
   "oldtown/P001:244": {
@@ -178,6 +202,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 778,
+   "err_cm": 230.9,
+   "rot_deg": 0.04,
    "secs": 0.0
   },
   "oldtown/P001:248": {
@@ -190,6 +216,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 420,
+   "err_cm": 1288.4,
+   "rot_deg": 42.54,
    "secs": 0.0
   },
   "oldtown/P001:25": {
@@ -202,6 +230,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 780,
+   "err_cm": 230.8,
+   "rot_deg": 0.05,
    "secs": 0.0
   },
   "oldtown/P001:26": {
@@ -214,6 +244,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 510,
+   "err_cm": 230.5,
+   "rot_deg": 0.04,
    "secs": 0.1
   },
   "oldtown/P001:27": {
@@ -226,6 +258,8 @@
    "oracle": true,
    "passed": true,
    "inliers": 587,
+   "err_cm": 1.2,
+   "rot_deg": 0.09,
    "secs": 0.1
   },
   "oldtown/P001:288": {
@@ -238,6 +272,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 419,
+   "err_cm": 923.5,
+   "rot_deg": 0.02,
    "secs": 0.1
   },
   "oldtown/P001:29": {
@@ -250,6 +286,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 871,
+   "err_cm": 231.1,
+   "rot_deg": 0.05,
    "secs": 0.0
   },
   "oldtown/P001:293": {
@@ -262,6 +300,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 525,
+   "err_cm": 115.6,
+   "rot_deg": 0.04,
    "secs": 0.0
   },
   "oldtown/P001:297": {
@@ -274,6 +314,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 614,
+   "err_cm": 461.8,
+   "rot_deg": 0.03,
    "secs": 0.0
   },
   "oldtown/P001:298": {
@@ -286,6 +328,8 @@
    "oracle": true,
    "passed": true,
    "inliers": 410,
+   "err_cm": 0.2,
+   "rot_deg": 0.05,
    "secs": 0.2
   },
   "oldtown/P001:303": {
@@ -298,6 +342,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 535,
+   "err_cm": 923.5,
+   "rot_deg": 0.05,
    "secs": 0.0
   },
   "oldtown/P001:308": {
@@ -310,6 +356,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 471,
+   "err_cm": 692.6,
+   "rot_deg": 0.05,
    "secs": 0.1
   },
   "oldtown/P001:766": {
@@ -322,6 +370,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 378,
+   "err_cm": 230.8,
+   "rot_deg": 0.08,
    "secs": 0.2
   },
   "oldtown/P001:794": {
@@ -334,6 +384,8 @@
    "oracle": true,
    "passed": false,
    "inliers": 465,
+   "err_cm": 1632.6,
+   "rot_deg": 0.08,
    "secs": 0.1
   },
   "oldtown/P001:803": {
@@ -346,7 +398,9 @@
    "oracle": true,
    "passed": false,
    "inliers": 380,
-   "secs": 0.2
+   "err_cm": 1205.2,
+   "rot_deg": 0.08,
+   "secs": 0.1
   },
   "oldtown/P001:804": {
    "n": 1618,
@@ -358,8 +412,24 @@
    "oracle": true,
    "passed": false,
    "inliers": 337,
-   "secs": 0.3
+   "err_cm": 1404.4,
+   "rot_deg": 0.06,
+   "secs": 0.2
   }
+ },
+ "failing": {
+  "n": 24,
+  "wrong_consensus_larger_than_true_set": 24,
+  "median_inliers": 426.5,
+  "median_true": 70.5,
+  "median_ratio": 3.57,
+  "rot_ok_pos_off": 21,
+  "rot_off": 3,
+  "median_err_cm": 299.65,
+  "median_rot_deg": 0.08,
+  "err_under_1m": 1,
+  "err_1_to_5m": 14,
+  "err_over_5m": 9
  },
  "kill": "MET in this setting: 4 of 28 pass with 2 million draws (< 14)"
 }
