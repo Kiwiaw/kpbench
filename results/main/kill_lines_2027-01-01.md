@@ -24,6 +24,9 @@ confidence must equal the 30 Dec file (results/eval/micro/outlier_probe_<map>.js
   ("correct matches drowned, not recovered by the standard solver at any practical draw count") stays.
   Half or more pass in a setting -> the floor wording drops "unsolved" for these frames in that setting: they are solver-budget
   fails; re-dispatch (SUB4 objection 34 answered against us, MAIN: draw budget as an axis, with its time cost printed).
+- Added before the run (code reading): OpenCV draws 4 points per hypothesis for AP3P (3 + 1 to pick the root), so the all-true
+  chance is share^4, not share^3: at 1.4 % about 120 million draws for 99 %. Both 'draws needed' columns are printed; the kill
+  rule (pass counts) is unchanged.
 - ret10 first; its counts are committed before past4 runs. Time per frame printed (2 million draws is not a real-time setting).
 
 ## SUB1: true-match share as a candidate metric (the dispatch's "candidate 14"; 14th candidate of the tally, file name cand16)
